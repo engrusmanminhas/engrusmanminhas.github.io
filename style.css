@@ -485,6 +485,7 @@ footer { background: var(--dark); color: #C9C6C0; padding: 64px 0 32px; }
 .paper-note { font-size: 12.5px; color: #6B6F75; padding: 4px 18px 14px; }
 .paper-kpis { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid #E4E2DB; }
 @media (max-width: 560px) { .paper-kpis { grid-template-columns: repeat(2, 1fr); } }
+#report .paper-kpis { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
 .paper-kpis div { padding: 12px 18px; border-right: 1px solid #E4E2DB; }
 .paper-kpis small { display: block; font-size: 12.5px; color: #6B6F75; }
 .paper-kpis b { display: block; font-family: var(--mono); font-size: 20px; font-weight: 600; }
