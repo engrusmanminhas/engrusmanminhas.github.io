@@ -783,3 +783,6 @@ footer { background: var(--dark); color: #c9c9c9; padding: 60px 0 34px; }
   .hc-list[aria-hidden="true"] { display: none; }
   .hc-marquee { -webkit-mask-image: none; mask-image: none; }
 }
+
+/* Extra nav item (AI Portfolio): tighten spacing on mid-size screens */
+@media (max-width: 1000px) { .nav-links { gap: 18px; } }

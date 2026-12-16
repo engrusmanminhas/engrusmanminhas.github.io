@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Portfolio | Muhammad Usman Tufail</title>
+  <meta name="description" content="AI in project controls portfolio: case studies, AI planner kits, workshops and custom reporting setups for planners and contractor teams in the GCC.">
+  <link rel="canonical" href="https://planandcontrol.com/ai-portfolio.html">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="ga.js"></script>
+  <link rel="stylesheet" href="style.css?v=mono13">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="progress" id="progress"></div>
+  <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" id="mClose" aria-label="Close menu">✕</button>
+    <a href="index.html#about">About</a>
+    <a href="projects.html">Projects</a>
+    <a href="dashboards.html">Dashboards</a>
+    <a href="ai-workflows.html">AI Workflows</a>
+    <a href="ai-portfolio.html">AI Portfolio</a>
+    <a href="resources.html">Templates</a>
+    <a href="blog.html">Blog</a>
+    <a href="index.html#contact">Contact</a>
+  </div>
+
+  <nav id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">Plan<span>&amp;</span>Control</a>
+      <ul class="nav-links">
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="dashboards.html">Dashboards</a></li>
+        <li><a href="ai-workflows.html">AI Workflows</a></li>
+        <li><a href="ai-portfolio.html" class="active">AI Portfolio</a></li>
+        <li><a href="resources.html">Templates</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="index.html#contact" class="nav-cta">Contact me</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu">☰</button>
+    </div>
+  </nav>
+
+  <main id="main">
+  <section style="padding-top:clamp(105px,15vh,140px);">
+<!-- AI Portfolio | Rev 00 | 16 Dec 2026 | Prepared by Muhammad Usman -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+.pc-wrap{--navy:#0A2540;--gold:#C9A961;--grey:#F4F6F8;font-family:Inter,Arial,sans-serif;color:#1d2733;line-height:1.6;max-width:1100px;margin:0 auto;padding:0 18px;box-sizing:border-box}
+.pc-wrap *{box-sizing:border-box}
+.pc-wrap h1,.pc-wrap h2,.pc-wrap h3{font-family:'Playfair Display',Georgia,serif;font-weight:700;color:var(--navy);margin:0 0 10px;line-height:1.25}
+.pc-hero{background:var(--navy);color:#fff;border-radius:14px;padding:44px 28px;margin:24px 0 36px}
+.pc-hero h1{color:#fff;font-size:clamp(28px,5vw,44px)}
+.pc-hero p{font-size:clamp(16px,2.4vw,19px);max-width:720px;opacity:.92;margin:0 0 22px}
+.pc-tag{display:inline-block;color:var(--gold);font-weight:500;letter-spacing:.08em;text-transform:uppercase;font-size:13px;margin-bottom:12px}
+.pc-btn{display:inline-block;background:var(--gold);color:var(--navy)!important;font-weight:500;padding:12px 22px;border-radius:8px;text-decoration:none;margin:6px 8px 0 0}
+.pc-btn.pc-ghost{background:transparent;color:#fff!important;border:1px solid var(--gold)}
+.pc-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:28px}
+.pc-stat{border-left:3px solid var(--gold);padding-left:12px}
+.pc-stat b{display:block;font-size:24px;color:var(--gold)}
+.pc-stat span{font-size:14px;opacity:.85}
+.pc-sec{margin:0 0 44px}
+.pc-sec>p{max-width:760px}
+.pc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:18px}
+.pc-card{background:var(--grey);border-radius:12px;padding:22px;border-top:4px solid var(--navy)}
+.pc-card h3{font-size:20px}
+.pc-label{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--gold);margin:12px 0 2px}
+.pc-card p{margin:0}
+.pc-res{background:#fff;border-radius:8px;padding:10px 12px;margin-top:12px;font-weight:500;color:var(--navy)}
+.pc-price{border-top-color:var(--gold);display:flex;flex-direction:column}
+.pc-price .pc-amt{font-family:'Playfair Display',serif;font-size:30px;color:var(--navy);margin:6px 0}
+.pc-price ul{padding-left:18px;margin:8px 0 16px;flex:1}
+.pc-price .pc-btn{text-align:center;margin:0}
+.pc-cta{background:var(--navy);color:#fff;border-radius:14px;padding:34px 26px;text-align:center;margin-bottom:40px}
+.pc-cta h2{color:#fff}
+.pc-cta p{opacity:.9;max-width:640px;margin:0 auto 18px}
+@media(max-width:600px){.pc-hero{padding:30px 20px}.pc-card{padding:18px}}
+</style>
+
+<div class="pc-wrap">
+
+<section class="pc-hero">
+  <span class="pc-tag">AI in Project Controls</span>
+  <h1>Faster schedules, reports and valuations, built with AI</h1>
+  <p>I'm Muhammad Usman, PMP, a planning and project controls engineer with 8 years in EPC and oil and gas across the GCC and Pakistan. I use AI to turn hours of reporting into minutes, and I help planning teams do the same.</p>
+  <a class="pc-btn" href="#pc-kits">See the kits</a>
+  <a class="pc-btn pc-ghost" href="#pc-contact">Work with me</a>
+  <div class="pc-stats">
+    <div class="pc-stat"><b>8 yrs</b><span>EPC, oil and gas, infrastructure</span></div>
+    <div class="pc-stat"><b>P6 + EVM</b><span>Primavera P6, CPM, EVM, Power BI</span></div>
+    <div class="pc-stat"><b>SCL / AACE</b><span>Delay analysis and EOT practice</span></div>
+    <div class="pc-stat"><b>PMP</b><span>PMI certified</span></div>
+  </div>
+</section>
+
+<section class="pc-sec">
+  <h2>Case studies</h2>
+  <p>Real tools from live refinery and heavy-industry projects in the GCC. Client names, job numbers and figures are removed or replaced with sample data.</p>
+  <div class="pc-grid">
+
+    <div class="pc-card">
+      <h3>Site reports to client DPR</h3>
+      <div class="pc-label">Problem</div><p>Daily site updates arrive as chat messages and photos, then take hours to type into the client's DPR format.</p>
+      <div class="pc-label">What I built</div><p>An AI workflow that reads the day's site messages and fills the client DPR template: manpower, activities, progress and issues.</p>
+      <div class="pc-res">Result: DPR drafted in minutes, ready for review</div>
+    </div>
+
+    <div class="pc-card">
+      <h3>Monthly valuation workbook</h3>
+      <div class="pc-label">Problem</div><p>Interim valuations built by hand from BOQ, progress and retention rules, with high error risk.</p>
+      <div class="pc-label">What I built</div><p>An Excel valuation model with linked BOQ progress, retention and advance recovery, prepared with AI and checked line by line.</p>
+      <div class="pc-res">Result: client-ready valuation in a fraction of the time</div>
+    </div>
+
+    <div class="pc-card">
+      <h3>Shutdown methodology deck</h3>
+      <div class="pc-label">Problem</div><p>A critical plant shutdown needed a clear method statement and readiness plan for client approval.</p>
+      <div class="pc-label">What I built</div><p>A full presentation: sequence, readiness checklist with owners and dates, and holiday-adjusted milestones.</p>
+      <div class="pc-res">Result: 24-item readiness plan, approval-ready</div>
+    </div>
+
+    <div class="pc-card">
+      <h3>Site access badge tracker</h3>
+      <div class="pc-label">Problem</div><p>Workforce mobilisation delayed by slow site badge processing, with no clear view of where each batch stood.</p>
+      <div class="pc-label">What I built</div><p>An interactive, mobile-friendly timeline tracking each batch from submission to badge issue, with average cycle time.</p>
+      <div class="pc-res">Result: bottlenecks visible to management at a glance</div>
+    </div>
+
+    <div class="pc-card">
+      <h3>Weekly client brief</h3>
+      <div class="pc-label">Problem</div><p>Weekly client meetings needed a consistent status brief across several small jobs.</p>
+      <div class="pc-label">What I built</div><p>A one-page weekly brief in Excel and PDF: planned vs actual, critical items, risks and look-ahead.</p>
+      <div class="pc-res">Result: one standard brief, every week</div>
+    </div>
+
+  </div>
+</section>
+
+<section class="pc-sec" id="pc-kits">
+  <h2>Kits and services</h2>
+  <p>Built for planners, project controls engineers and contractor teams in the GCC.</p>
+  <div class="pc-grid">
+
+    <div class="pc-card pc-price">
+      <h3>AI Planner Starter Pack</h3>
+      <div class="pc-amt">$19</div>
+      <ul><li>3 tested prompts with templates</li><li>Daily progress report</li><li>Weekly report</li><li>2-week look-ahead</li></ul>
+      <a class="pc-btn" href="#pc-contact">Get the starter pack</a>
+    </div>
+
+    <div class="pc-card pc-price">
+      <h3>AI Planner Kit</h3>
+      <div class="pc-amt">$49</div>
+      <ul><li>10 tested prompts with Excel and Word templates</li><li>DPR, weekly and monthly reports</li><li>P6 update narrative, look-ahead, EVM summary</li><li>Delay notice and EOT narrative (SCL)</li><li>Valuation, risk register, recovery plan</li><li>Video walkthrough</li></ul>
+      <a class="pc-btn" href="#pc-contact">Get the full kit</a>
+    </div>
+
+    <div class="pc-card pc-price">
+      <h3>AI for Planners workshop</h3>
+      <div class="pc-amt">On request</div>
+      <ul><li>Half-day session for your planning or site team</li><li>Built around your own reports and tasks</li><li>Safe use of AI with project data</li><li>Prompt handout your team uses next day</li></ul>
+      <a class="pc-btn" href="#pc-contact">Book a workshop</a>
+    </div>
+
+    <div class="pc-card pc-price">
+      <h3>Custom reporting setup</h3>
+      <div class="pc-amt">On request</div>
+      <ul><li>DPR automation from your site updates</li><li>Valuation or progress tracking workbook</li><li>Management dashboards (Power BI or Excel)</li><li>Setup plus optional monthly support</li></ul>
+      <a class="pc-btn" href="#pc-contact">Discuss your project</a>
+    </div>
+
+  </div>
+</section>
+
+<section class="pc-cta" id="pc-contact">
+  <h2>Let's speed up your project controls</h2>
+  <p>Tell me which report takes your team the most time. I'll show you how AI can cut it down.</p>
+  <a class="pc-btn" href="index.html#contact">Contact me</a>
+  <a class="pc-btn pc-ghost" href="https://linkedin.com/in/engrusmanminhas" target="_blank" rel="noopener">LinkedIn</a>
+</section>
+
+</div>
+  </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">Plan<span>&amp;</span>Control</a>
+          <p>Project controls, dashboards, delay analysis and AI workflows for EPC, oil &amp; gas and infrastructure projects across the GCC.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="projects.html">Projects</a>
+          <a href="dashboards.html">Dashboards</a>
+          <a href="ai-workflows.html">AI Workflows</a>
+          <a href="ai-portfolio.html">AI Portfolio</a>
+          <a href="resources.html">Templates</a>
+          <a href="blog.html">Blog</a>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <a href="mailto:usman@planandcontrol.com">Email</a>
+          <a href="tel:+97333548603">+973 3354 8603</a>
+          <a href="https://linkedin.com/in/engrusmanminhas" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="Muhammad_Usman_CV.pdf?v=2" download>Download CV</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> Muhammad Usman Tufail · planandcontrol.com</p>
+        <div class="f-social">
+          <a href="https://linkedin.com/in/engrusmanminhas" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:usman@planandcontrol.com">Email</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js?v=mono13"></script>
+</body>
+</html>
