@@ -8,14 +8,14 @@
 
   /* ---------- validated categorical palette (fixed order) ---------- */
   var C = {
-    blue:   '#2563eb',
+    blue:   '#008C7E',
     aqua:   '#0f9d6c',
-    amber:  '#dd9500',
-    violet: '#6d28d9',
-    blueSoft: '#93c5fd',
-    pos: '#2563eb',   /* diverging + pole  */
-    neg: '#d64545',   /* diverging − pole  */
-    ink: '#0b1220', muted: '#5e6b81', faint: '#94a3b8',
+    amber:  '#A88416',
+    violet: '#6A58B8',
+    blueSoft: '#9FD3CC',
+    pos: '#008C7E',   /* diverging + pole  */
+    neg: '#C8561E',   /* diverging − pole  */
+    ink: '#15171A', muted: '#5e6b81', faint: '#94a3b8',
     grid: '#e6eaf2', axis: '#c6d0e0'
   };
   var FMT = {
