@@ -8,15 +8,15 @@
 
   /* ---------- validated categorical palette (fixed order) ---------- */
   var C = {
-    blue:   '#008C7E',
-    aqua:   '#0f9d6c',
-    amber:  '#A88416',
-    violet: '#6A58B8',
-    blueSoft: '#9FD3CC',
-    pos: '#008C7E',   /* diverging + pole  */
-    neg: '#C8561E',   /* diverging − pole  */
-    ink: '#15171A', muted: '#5e6b81', faint: '#94a3b8',
-    grid: '#e6eaf2', axis: '#c6d0e0'
+    blue:   '#2563EB',
+    aqua:   '#0F9D6C',
+    amber:  '#D97706',
+    violet: '#7C3AED',
+    blueSoft: '#A9C1F5',
+    pos: '#0F9D6C',   /* diverging + pole  */
+    neg: '#DC2626',   /* diverging − pole  */
+    ink: '#0F172A', muted: '#5B6678', faint: '#94A3B8',
+    grid: '#E6EAF2', axis: '#C6D0E0'
   };
   var FMT = {
     pct: function (v) { return v.toFixed(0) + '%'; },
