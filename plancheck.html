@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlanCheck: free P6 schedule check (DCMA 14-point) | Plan &amp; Control</title>
+  <meta name="description" content="Free Primavera P6 schedule health check. Open an XER file and get the DCMA 14-point assessment with the activities to fix. Runs in your browser; the file is not uploaded.">
+  <link rel="canonical" href="https://planandcontrol.com/plancheck.html">
+  <meta name="theme-color" content="#4E0401">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon-192.png">
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="ga.js"></script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="plancheck.css?v=5">
+</head>
+<body class="inner">
+
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="progress" id="progress"></div>
+  <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" id="mClose" aria-label="Close menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <a href="index.html#about">About</a>
+    <a href="projects.html">Projects</a>
+    <a href="dashboards.html">Dashboards</a>
+    <a href="ai-portfolio.html">AI &amp; Templates</a>
+    <a href="blog.html">Blog</a>
+    <a href="index.html#contact">Contact</a>
+  </div>
+
+  <nav id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">Plan<span>&amp;</span>Control</a>
+      <ul class="nav-links">
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="dashboards.html">Dashboards</a></li>
+        <li><a href="ai-portfolio.html">AI &amp; Templates</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="index.html#contact" class="nav-cta">Contact me</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </nav>
+
+  <main id="main">
+  <section class="page-hero pc-hero">
+    <div class="container">
+      <p class="breadcrumb"><a href="index.html">Home</a> / PlanCheck</p>
+      <h1>Check a P6 schedule before the client does</h1>
+      <p class="lead">Open an XER file and get the DCMA 14-point assessment, with the activities to fix. Free, no sign-up.</p>
+
+      <div class="pc-panel" id="pcPanel">
+        <div class="pc-files">
+          <label class="pc-file" id="dropMain">
+            <input type="file" id="fileMain" class="sr-only">
+            <span class="pc-file-t">Schedule (XER)</span>
+            <span class="pc-file-n" id="nameMain">Choose a file or drop it here</span>
+          </label>
+          <label class="pc-file" id="dropBase">
+            <input type="file" id="fileBase" class="sr-only">
+            <span class="pc-file-t">Baseline (XER), optional</span>
+            <span class="pc-file-n" id="nameBase">Adds missed activities and BEI</span>
+          </label>
+        </div>
+        <div class="pc-pick" id="pickWrap" hidden>
+          <label id="pickMainWrap">Project to check <select id="pickMain"></select></label>
+          <label id="pickBaseWrap">Baseline project <select id="pickBase"></select></label>
+        </div>
+        <div class="pc-actions">
+          <button type="button" class="btn-ghost btn-sm" id="trySample">Try a sample schedule</button>
+          <p>Your file is read on this device. It is not uploaded or stored.</p>
+        </div>
+        <p class="pc-error" id="pcError" role="alert"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight" id="report" hidden>
+    <div class="container">
+      <div class="pc-top">
+        <div>
+          <h2 class="pc-verdict" id="rVerdict" tabindex="-1"></h2>
+          <p class="pc-sub" id="rSub"></p>
+        </div>
+        <div class="pc-btns">
+          <button type="button" class="btn-primary btn-sm" id="doPrint">Print or save PDF</button>
+          <button type="button" class="btn-ghost btn-sm" id="doCsv">Download fix list (CSV)</button>
+        </div>
+      </div>
+      <dl class="pc-facts" id="rFacts"></dl>
+      <div class="pc-meta">
+        <label>Prepared by <input type="text" id="mBy" placeholder="Your name" autocomplete="name"></label>
+        <label>Revision <input type="text" id="mRev" value="Rev 00"></label>
+        <p>Both appear on the printed report.</p>
+      </div>
+      <p class="pc-printmeta" id="rPrintMeta"></p>
+
+      <div id="rFirstWrap">
+        <h3 class="pc-h">Fix these first</h3>
+        <ol class="pc-first" id="rFirst"></ol>
+      </div>
+
+      <h3 class="pc-h">All 14 checks</h3>
+      <div class="pc-checks" id="rChecks"></div>
+      <p class="pc-small">Unfinished activities only, except invalid dates, missed activities and BEI. Level of effort and WBS summary activities are left out. Check 12 traces the logic; the full DCMA test needs a reschedule in P6. A pass is a health check, not an approval of the sequence or durations.</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="cta-banner">
+        <h2>Need the schedule fixed, not only checked?</h2>
+        <p>I repair logic, build recovery plans and prepare baselines for client approval. Send your email and I will reply to agree the scope.</p>
+        <form class="capture" data-ajax action="https://formspree.io/f/mqejrgpv" method="POST">
+          <input type="email" name="email" placeholder="your@email.com" aria-label="Your email" required>
+          <input type="hidden" name="source" value="PlanCheck - Schedule review request">
+          <button type="submit" class="btn-primary">Ask for a review</button>
+          <p class="form-note" style="flex-basis:100%; color:#fff;"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">Plan<span>&amp;</span>Control</a>
+          <p>Project controls, dashboards, delay analysis and AI workflows for EPC, oil &amp; gas and infrastructure projects across the GCC.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="projects.html">Projects</a>
+          <a href="dashboards.html">Dashboards</a>
+          <a href="ai-portfolio.html">AI &amp; Templates</a>
+          <a href="blog.html">Blog</a>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <a href="mailto:usman@planandcontrol.com">Email</a>
+          <a href="tel:+97333548603">+973 3354 8603</a>
+          <a href="https://linkedin.com/in/engrusmanminhas" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="Muhammad_Usman_CV.pdf?v=2" download>Download CV</a>
+        </div>
+      </div>
+      <span class="wordmark" aria-hidden="true">Plan&amp;Control</span>
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> Muhammad Usman Tufail</p>
+        <div class="f-social">
+          <a href="https://linkedin.com/in/engrusmanminhas" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:usman@planandcontrol.com">Email</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js?v=5"></script>
+  <script src="plancheck-engine.js?v=1"></script>
+  <script src="plancheck.js?v=1"></script>
+</body>
+</html>

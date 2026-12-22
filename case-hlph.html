@@ -6,17 +6,15 @@
   <title>HLPH Substation Upgrade | Case Study | Muhammad Usman Tufail</title>
   <meta name="description" content="Case study: High Lift Pump House Substation Upgrade for BAPCO Energies, cutover schedule, EVM, weekly dashboards, constraints tracker and EOT under live-refinery PTW &amp; H₂S protocols.">
   <link rel="canonical" href="https://planandcontrol.com/case-hlph.html">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#4E0401">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="favicon-192.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <script src="ga.js"></script>
-  <link rel="stylesheet" href="style.css?v=pro4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
-<body>
+<body class="inner">
 
   <a href="#main" class="skip-link">Skip to content</a>
   <div class="progress" id="progress"></div>
@@ -49,21 +47,21 @@
 
   <main id="main">
   <section class="page-hero" style="text-align:left;">
-    <div class="container" style="max-width:880px; margin:0 auto;">
+    <div class="container" >
       <p class="breadcrumb"><a href="index.html">Home</a> / <a href="projects.html">Projects</a> / HLPH Substation Upgrade</p>
-      <span class="tag">Live · Oil &amp; Gas</span>
+      <span class="tag">Live, oil and gas</span>
       <h1 style="margin-top:16px;">High Lift Pump House Substation Upgrade</h1>
       <p class="lead" style="margin-left:0;">End-to-end planning and controls for a live-refinery electrical substation upgrade, delivered under permit-to-work and H₂S constraints for BAPCO Energies.</p>
     </div>
   </section>
 
   <section>
-    <div class="container" style="max-width:880px;">
+    <div class="container" >
 
       <div class="case-meta">
         <div><div class="m-label">Client</div><div class="m-val">BAPCO Energies</div></div>
         <div><div class="m-label">Value</div><div class="m-val">BHD 1.23M (~USD 3.3M)</div></div>
-        <div><div class="m-label">Sector</div><div class="m-val">Oil &amp; Gas · Electrical</div></div>
+        <div><div class="m-label">Sector</div><div class="m-val">Oil &amp; Gas, Electrical</div></div>
         <div><div class="m-label">Role</div><div class="m-val">Lead Planning &amp; Control Engineer</div></div>
       </div>
 
@@ -112,7 +110,7 @@
         <div class="dash" style="margin-top:8px;">
           <div class="dash-head">
             <div><h3>Schedule performance, S-curve &amp; EVM</h3><p>Planned vs earned vs actual, with SPI/CPI snapshot</p></div>
-            <span class="sample-note">Sample · anonymized data</span>
+            <span class="sample-note">Sample, anonymized data</span>
           </div>
           <div class="dash-body">
             <div class="kpi-row">
@@ -126,24 +124,24 @@
               <line class="grid-line" x1="48" y1="90"  x2="620" y2="90"/>
               <line class="grid-line" x1="48" y1="150" x2="620" y2="150"/>
               <line class="grid-line" x1="48" y1="210" x2="620" y2="210"/>
-              <line class="grid-line" x1="48" y1="240" x2="620" y2="240" stroke="#cbd5e1"/>
+              <line class="grid-line" x1="48" y1="240" x2="620" y2="240" stroke="#A07468"/>
               <text class="axis-label" x="40" y="34" text-anchor="end">100%</text>
               <text class="axis-label" x="40" y="154" text-anchor="end">50%</text>
               <text class="axis-label" x="40" y="244" text-anchor="end">0%</text>
               <!-- planned (BCWS) -->
-              <polyline fill="none" stroke="#2563eb" stroke-width="3" points="48,238 105,228 162,205 219,172 276,135 333,100 390,72 447,52 504,40 561,33 618,30"/>
+              <polyline fill="none" stroke="#4E0401" stroke-width="3" points="48,238 105,228 162,205 219,172 276,135 333,100 390,72 447,52 504,40 561,33 618,30"/>
               <!-- earned (BCWP) -->
-              <polyline fill="none" stroke="#16a34a" stroke-width="3" stroke-dasharray="2 0" points="48,238 105,231 162,214 219,188 276,158 333,128 390,104 447,86 504,74"/>
+              <polyline fill="none" stroke="#E88C2B" stroke-width="3" stroke-dasharray="2 0" points="48,238 105,231 162,214 219,188 276,158 333,128 390,104 447,86 504,74"/>
               <!-- actual cost (ACWP) -->
-              <polyline fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="6 5" points="48,238 105,230 162,210 219,182 276,150 333,120 390,98 447,82 504,72"/>
+              <polyline fill="none" stroke="#A64B14" stroke-width="2.5" stroke-dasharray="6 5" points="48,238 105,230 162,210 219,182 276,150 333,120 390,98 447,82 504,72"/>
               <text class="axis-label" x="48"  y="262">M1</text>
               <text class="axis-label" x="276" y="262">M5</text>
               <text class="axis-label" x="504" y="262">M9</text>
             </svg>
             <div class="legend">
-              <span><i style="background:#2563eb"></i> Planned value (BCWS)</span>
-              <span><i style="background:#16a34a"></i> Earned value (BCWP)</span>
-              <span><i style="background:#d97706"></i> Actual cost (ACWP)</span>
+              <span><i style="background:#4E0401"></i> Planned value (BCWS)</span>
+              <span><i style="background:#E88C2B"></i> Earned value (BCWP)</span>
+              <span><i style="background:#A64B14"></i> Actual cost (ACWP)</span>
             </div>
           </div>
         </div>
@@ -160,7 +158,7 @@
       </div>
 
       <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:40px;">
-        <a href="case-fireschool.html" class="btn-ghost">Next case study →</a>
+        <a href="case-fireschool.html" class="btn-ghost">Next case study</a>
         <a href="dashboards.html" class="btn-ghost">See full dashboards</a>
         <a href="index.html#contact" class="btn-primary">Discuss your project</a>
       </div>
@@ -190,8 +188,9 @@
           <a href="Muhammad_Usman_CV.pdf?v=2" download>Download CV</a>
         </div>
       </div>
+      <span class="wordmark" aria-hidden="true">Plan&amp;Control</span>
       <div class="footer-bottom">
-        <p>© <span id="year"></span> Muhammad Usman Tufail · planandcontrol.com</p>
+        <p>© <span id="year"></span> Muhammad Usman Tufail</p>
         <div class="f-social">
           <a href="https://linkedin.com/in/engrusmanminhas" target="_blank" rel="noopener">LinkedIn</a>
           <a href="mailto:usman@planandcontrol.com">Email</a>
@@ -200,6 +199,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=pro4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
