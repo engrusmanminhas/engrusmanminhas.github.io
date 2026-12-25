@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App demo | Plan&amp;Control</title>
+<meta name="description" content="Try a project controls app with three invented projects. Move the timeline, update progress, open the risk matrix and see SPI, CPI and the finish date respond. No sign-up.">
+<meta name="theme-color" content="#4E0401">
+<meta name="author" content="Muhammad Usman Tufail">
+<link rel="canonical" href="https://planandcontrol.com/demo.html">
+<meta property="og:title" content="Try the Plan&amp;Control app">
+<meta property="og:description" content="Three invented projects, one app. Update progress and see SPI, CPI and the finish date respond. No sign-up.">
+<meta property="og:image" content="https://planandcontrol.com/share/demo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://planandcontrol.com/demo.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/x-icon" href="favicon.ico?v=6">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=6">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<script src="ga.js"></script>
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="demo.css?v=1">
+</head>
+<body>
+<div id="strip"><p><b>Demo.</b> All data is invented.</p><a href="https://planandcontrol.com/">Website</a><a href="https://planandcontrol.com/index.html#contact">Contact me</a></div>
+<div id="shell">
+  <nav id="rail" aria-label="Main">
+    <img src="logo/logo-on-maroon.svg" alt="Plan&amp;Control" width="420" height="64">
+    <div id="nav"></div>
+    <button id="reset" type="button">Reset the demo</button>
+  </nav>
+  <div id="app">
+    <header id="top">
+      <h1 id="title" tabindex="-1"></h1>
+      <button class="btn" id="tell" type="button">Type an update</button>
+      <button class="btn main" id="add" type="button">Add</button>
+      <nav id="tabs" aria-label="Project pages"></nav>
+    </header>
+    <main id="main"></main>
+  </div>
+</div>
+<dialog id="dlg" aria-labelledby="dlgT"><form id="dlgF" novalidate></form></dialog>
+<div id="toast" role="status" hidden></div>
+<noscript><p style="padding:20px">The demo needs JavaScript.</p></noscript>
+<script src="demo-data.js?v=1"></script>
+<script src="demo.js?v=1"></script>
+</body>
+</html>
