@@ -22,11 +22,11 @@
     /* Real projects and contract values from the CV. PKR values are shown
        in USD at ~Rs 280 per USD; value: null = no contract value stated. */
     portfolio: [
-      { name: 'HLPH Substation Upgrade',       employer: 'MCSC, BAPCO Energies', orig: 'BHD 1.23M',      value: 3.3,   period: '2025 to now', status: ['ok', 'Live'] },
-      { name: 'Fire School Building',          employer: 'MCSC, BAPCO Energies', orig: 'BHD 481K',       value: 1.3,   period: '2025 to now', status: ['ok', 'Live'] },
-      { name: 'ALBA SMPP & E&I Erection',      employer: 'MCSC, ALBA / Fives Solios', orig: 'Re-measurable', value: null, period: '2025 to now', status: ['ok', 'Live'] },
-      { name: 'ALBA PS4 & PS5 Steel Mesh Covers', employer: 'MCSC, ALBA',        orig: 'In BHD 2.7M+ portfolio', value: null, period: '2025 to now', status: ['ok', 'Live'] },
-      { name: 'ALBA Anode Grab Arm Fabrication', employer: 'MCSC, ALBA',         orig: 'In BHD 2.7M+ portfolio', value: null, period: '2025 to now', status: ['ok', 'Live'] },
+      { name: 'Refinery Substation Upgrade',   employer: 'MCSC, BAPCO Energies', orig: 'Not published', value: null,   period: '2025 to now', status: ['ok', 'Live'] },
+      { name: 'Training Building, Lump Sum',   employer: 'MCSC, BAPCO Energies', orig: 'Not published', value: null,   period: '2025 to now', status: ['ok', 'Live'] },
+      { name: 'Mechanical and Electrical Erection', employer: 'MCSC, ALBA', orig: 'Not published', value: null, period: '2025 to now', status: ['ok', 'Live'] },
+      { name: 'Structural Steel Package',      employer: 'MCSC, ALBA',        orig: 'Not published', value: null, period: '2025 to now', status: ['ok', 'Live'] },
+      { name: 'Fabrication and Supply Package', employer: 'MCSC, ALBA',        orig: 'Not published', value: null, period: '2025 to now', status: ['ok', 'Live'] },
       { name: 'Gilgit-Shandoor Road Pkg-III',  employer: 'NLC',                   orig: 'Rs 15,053M',     value: 53.8,  period: '2022 to 2024',    status: ['info', 'Past role'] },
       { name: 'Sewage Collection Pkg-I',       employer: 'NLC',                   orig: 'Rs 1,945M',      value: 6.9,   period: '2022 to 2024',    status: ['info', 'Past role'] },
       { name: '50-Bed Cardiac Hospital, GB',   employer: 'NLC',                   orig: 'Rs 740M',        value: 2.6,   period: '2022 to 2024',    status: ['info', 'Past role'] },
@@ -103,7 +103,7 @@
     ]
   };
 
-  var LINKS = { 'HLPH Substation Upgrade': 'case-hlph.html', 'Fire School Building': 'case-fireschool.html', 'Gilgit-Shandoor Road Pkg-III': 'case-gilgit.html', 'ALBA SMPP & E&I Erection': 'projects.html#alba', 'ALBA PS4 & PS5 Steel Mesh Covers': 'projects.html#alba', 'ALBA Anode Grab Arm Fabrication': 'projects.html#alba' };
+  var LINKS = { 'Refinery Substation Upgrade': 'case-substation.html', 'Training Building, Lump Sum': 'case-building.html', 'Gilgit-Shandoor Road Pkg-III': 'case-gilgit.html', 'Mechanical and Electrical Erection': 'projects.html#industrial', 'Structural Steel Package': 'projects.html#industrial', 'Fabrication and Supply Package': 'projects.html#industrial' };
   /* Discipline each sample order belongs to, so a WBS selection can filter orders */
   var PO_WBS = { 'PO-1042': 'Civil', 'PO-1051': 'Electrical', 'PO-1055': 'Structural', 'PO-1063': 'Mechanical', 'PO-1067': 'Electrical', 'PO-1071': 'Instrument', 'PO-1078': 'Finishes', 'PO-1082': 'Piping', 'PO-1085': 'Mechanical', 'PO-1090': 'Electrical', 'PO-1094': 'Finishes', 'PO-1098': 'Electrical' };
 
