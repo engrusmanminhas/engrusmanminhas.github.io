@@ -1,6 +1,6 @@
 /* Dashboards. Tokens come from style.css. */
 .page-hero.dash-hero { padding-top: calc(var(--nav-h) + clamp(20px, 3vw, 44px)); padding-bottom: clamp(24px, 3vw, 40px); }
-.dash-hero h1 { max-width: none; font-size: clamp(48px, 7.4vw, 112px); }
+.dash-hero h1 { max-width: none; font-size: clamp(50px, 6.4vw, 96px); }
 
 .dtabs { position: sticky; top: var(--nav-h); z-index: 50; background: var(--orange); color: var(--maroon); }
 .dtabs .container-wide { display: flex; gap: 6px 30px; overflow-x: auto; scrollbar-width: none; }
@@ -16,13 +16,17 @@
 .view[hidden] { display: none; }
 
 /* The sentence a manager would ask for, written from the current state */
-.say { font-weight: 640; font-stretch: 76%; font-size: clamp(27px, 3.1vw, 50px); line-height: 1.08; letter-spacing: -.012em; color: var(--maroon); max-width: 34ch; }
+.say { font-weight: 680; font-stretch: 74%; font-size: clamp(31px, 3.4vw, 54px); line-height: 1.08; letter-spacing: -.012em; color: var(--maroon); max-width: 34ch; }
 .say b { font-weight: inherit; background: linear-gradient(var(--orange), var(--orange)) 0 96% / 100% .14em no-repeat; }
 .say-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px 40px; flex-wrap: wrap; margin-bottom: clamp(26px, 3vw, 44px); }
 .say-top .say { flex: 1 1 560px; }
 .tools { display: flex; flex-wrap: wrap; gap: 8px; }
 .tools button, .seg button, .chipb { background: transparent; border: 2px solid var(--maroon); color: var(--maroon); border-radius: var(--radius-sm); min-height: 44px; padding: 7px 14px; font-size: 16px; font-weight: 600; cursor: pointer; }
 .tools button:hover, .seg button:hover, .chipb:hover { background: var(--sand); }
+/* One main action; the others are quiet links */
+.tools { gap: 6px 20px; align-items: center; }
+.tools button:not(.main) { border: 0; padding: 7px 0; text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.tools button:not(.main):hover { background: none; text-decoration-color: var(--maroon); }
 .tools .main { background: var(--maroon); color: var(--cream); }
 .tools .main:hover { background: var(--orange); color: var(--maroon); }
 .seg { display: inline-flex; flex-wrap: wrap; gap: 0; }
@@ -38,13 +42,13 @@
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); border-top: 2px solid var(--maroon); border-bottom: 2px solid var(--maroon); margin-bottom: clamp(24px, 3vw, 40px); }
 .kpis div { padding: 12px 14px 14px 0; }
 .kpis dt { font-size: 15px; color: var(--muted); }
-.kpis dd { font-weight: 740; font-stretch: 68%; font-size: clamp(36px, 3.7vw, 58px); line-height: .98; letter-spacing: -.02em; color: var(--maroon); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kpis dd { font-weight: 740; font-stretch: 68%; font-size: clamp(36px, 3vw, 46px); line-height: .98; letter-spacing: -.02em; color: var(--maroon); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .kpis small { display: block; font-size: 15px; line-height: 1.3; color: var(--ink-soft); }
 
 .two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: clamp(24px, 3vw, 48px); align-items: start; }
 .half { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 3.4vw, 56px); margin-top: clamp(36px, 4vw, 60px); align-items: start; }
 .half > *, .two > * { min-width: 0; }
-.board h3 { font-size: clamp(22px, 1.9vw, 28px); font-weight: 690; font-stretch: 80%; line-height: 1.1; margin-bottom: 4px; }
+.board h3 { font-size: clamp(25px, 2.1vw, 31px); font-weight: 690; font-stretch: 80%; line-height: 1.1; margin-bottom: 4px; }
 .sub { font-size: 16px; color: var(--muted); margin-bottom: 14px; max-width: 64ch; }
 .block { margin-top: clamp(36px, 4vw, 60px); }
 
@@ -155,7 +159,7 @@
 .check { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.35; cursor: pointer; padding: 14px 0 0; border-top: 1px solid var(--line-strong); }
 .check input { width: 22px; height: 22px; accent-color: var(--maroon); flex: none; }
 .result { margin-top: 18px; background: var(--maroon); color: var(--cream); border-radius: var(--radius-sm); padding: 16px 18px; }
-.result b { display: block; font-weight: 740; font-stretch: 68%; font-size: 52px; line-height: .95; color: var(--orange); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.result b { display: block; font-weight: 740; font-stretch: 68%; font-size: 40px; line-height: .95; color: var(--orange); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .result span { font-size: 16px; }
 
 .scroll-t { max-height: 420px; overflow: auto; border-bottom: 2px solid var(--maroon); }

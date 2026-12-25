@@ -76,7 +76,7 @@
 .work-row[hidden] { display: none; }
 .work-list { border-bottom: 2px solid var(--maroon); }
 .work-row::before { content: ''; position: absolute; inset: 0 calc(var(--gutter) * -1); z-index: -1; background: var(--maroon); transform: scaleX(0); transform-origin: 0 0; transition: transform .4s var(--ease); }
-.work-row h3 { font-weight: 720; font-stretch: 69%; font-size: clamp(36px, 5.2vw, 82px); line-height: .92; letter-spacing: -.02em; color: inherit; }
+.work-row h3 { font-weight: 720; font-stretch: 69%; font-size: clamp(28px, 3.5vw, 52px); line-height: 1; letter-spacing: -.02em; color: inherit; }
 .work-row b { display: block; font-weight: 650; }
 .work-row p { font-size: 17px; line-height: 1.45; max-width: 52ch; }
 @media (hover: hover) {
@@ -102,7 +102,7 @@
 .g-row.is-now .g-bar i::after { background: var(--maroon); }
 .g-text { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 10px clamp(24px, 4vw, 64px); }
 .g-text > * { background: var(--cream); }
-.g-row h3 { font-size: clamp(27px, 2.7vw, 42px); font-weight: 710; font-stretch: 74%; line-height: 1; letter-spacing: -.012em; }
+.g-row h3 { font-size: clamp(26px, 2.3vw, 34px); font-weight: 710; font-stretch: 74%; line-height: 1; letter-spacing: -.012em; }
 .g-row .when { font-weight: 650; color: var(--maroon); margin-bottom: 6px; }
 .g-row .co { margin-top: 8px; }
 .g-row .desc { max-width: 68ch; }
@@ -122,8 +122,8 @@
 .pile { position: sticky; top: calc(var(--nav-h) + 16px); min-height: min(78vh, 680px); border-radius: var(--radius); padding: clamp(26px, 4vw, 60px); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 32px clamp(28px, 5vw, 80px); align-items: center; transform-origin: 50% 0; margin-bottom: 24px; }
 .pile + .pile { margin-top: 40px; }
 .pile.free { position: relative; top: auto; }
-.pile h2 { font-weight: 740; font-stretch: 68%; font-size: clamp(46px, 6.6vw, 104px); line-height: .9; letter-spacing: -.024em; }
-.pile p { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.45; max-width: 46ch; margin: 20px 0 28px; }
+.pile h2 { font-weight: 740; font-stretch: 68%; font-size: clamp(39px, 5vw, 72px); line-height: .94; letter-spacing: -.024em; }
+.pile p { font-size: clamp(18px, 1.5vw, 20px); line-height: 1.45; max-width: 46ch; margin: 20px 0 28px; }
 .pile.paper-c { background: var(--sand); }
 .checks14 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
 .checks14 i { aspect-ratio: 1; border: 3px solid var(--maroon); border-radius: 3px; display: grid; place-items: center; font-style: normal; font-weight: 700; font-size: clamp(15px, 1.5vw, 22px); }
@@ -134,7 +134,7 @@
 .pass3 div { padding: 16px 0 18px; border-top: 2px solid var(--maroon); display: grid; grid-template-columns: 96px 1fr; gap: 16px; font-size: 18px; line-height: 1.4; }
 .pass3 b { color: var(--maroon); font-weight: 700; }
 
-.mini-big b { display: block; font-weight: 740; font-stretch: 68%; font-size: clamp(56px, 6.4vw, 104px); line-height: .9; letter-spacing: -.02em; color: var(--orange); font-variant-numeric: tabular-nums; }
+.mini-big b { display: block; font-weight: 740; font-stretch: 68%; font-size: clamp(44px, 4.4vw, 64px); line-height: .9; letter-spacing: -.02em; color: var(--orange); font-variant-numeric: tabular-nums; }
 .pile .mini-big { margin: 0 0 24px; }
 .mini-big span { font-size: 20px; color: var(--cream); display: block; margin-top: 8px; }
 .mini-track { position: relative; height: 34px; background: rgba(254, 251, 243, .14); margin-bottom: 28px; }
@@ -170,7 +170,7 @@
   .run { height: 420vh; }
   .run-in { display: flex; flex-direction: column; gap: 0; padding-top: calc(var(--nav-h) + 12px); padding-bottom: 14px; }
   .run-side { display: contents; }
-  .run h2 { font-size: clamp(32px, 9.4vw, 48px); }
+  .run h2 { font-size: clamp(36px, 10vw, 48px); }
   .run-note { margin-top: 6px; font-size: 15px; }
   .run-kpis { grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 0 10px; margin-top: 10px; padding-top: 0; }
   .run-kpis dt { font-size: 14px; }
@@ -182,6 +182,7 @@
   .about-img { max-width: 420px; }
   .cap { grid-template-columns: 1fr; }
   .g-axis { font-size: 14px; }
+  .g-axis span { transform: none; }
   .g-axis span:nth-of-type(even) { display: none; }
   .g-bar { height: 24px; }
   .pile { min-height: 0; top: calc(var(--nav-h) + 10px); }

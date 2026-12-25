@@ -18,7 +18,7 @@
 .pc-error:not(:empty) { margin-top: 14px; }
 
 .pc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap; }
-.pc-verdict { font-weight: 740; font-stretch: 69%; font-size: clamp(46px, 7vw, 100px); line-height: .92; letter-spacing: -.022em; outline: none; }
+.pc-verdict { font-weight: 740; font-stretch: 69%; font-size: clamp(42px, 5.4vw, 80px); line-height: .92; letter-spacing: -.022em; outline: none; }
 .pc-sub { margin-top: 8px; color: var(--muted); overflow-wrap: anywhere; }
 .pc-btns { display: flex; gap: 10px; flex-wrap: wrap; }
 .pc-facts { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 32px; border-top: 2px solid var(--maroon); border-bottom: 2px solid var(--maroon); }

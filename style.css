@@ -134,6 +134,12 @@ body.inner #navbar:not(.scrolled) .nav-cta { background: var(--orange); color: v
 .on-maroon .btn-primary:hover { background: var(--cream); border-color: var(--cream); }
 .btn-sm { min-height: 46px; padding: 10px 18px; font-size: 16px; }
 .btn-block { width: 100%; }
+/* Inside a card the title leads, so its action is a quiet link. One filled button per section stays the main action. */
+.card .btn-ghost.btn-sm { align-self: flex-start; justify-content: flex-start; min-height: 44px; padding: 8px 0; border: 0; background: none; color: var(--ink); text-align: left; text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.card .btn-ghost.btn-sm:hover { text-decoration-color: var(--ink); }
+.card .btn-primary.btn-sm { align-self: flex-start; }
+.next { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 40px; }
+.next a:not(.btn-primary) { font-weight: 600; padding: 10px 0; text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 3px; text-underline-offset: 6px; color: var(--ink); }
 .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
 
 /* ============================ LAYOUT AND TYPE ============================ */
@@ -143,15 +149,15 @@ section { padding: clamp(72px, 10vw, 144px) 0; }
 .section-alt { background: var(--bg-alt); }
 .section-tight { padding: clamp(48px, 6vw, 84px) 0; }
 
-.title { font-weight: 720; font-stretch: 70%; font-size: clamp(44px, 7vw, 104px); line-height: .94; letter-spacing: -.022em; }
+.title { font-weight: 720; font-stretch: 70%; font-size: clamp(39px, 5.2vw, 76px); line-height: .96; letter-spacing: -.022em; }
 .section-head { margin-bottom: clamp(36px, 5vw, 64px); max-width: 1000px; }
 .section-head .subtitle, .section-head .lead { margin-top: 20px; }
-.subtitle, .lead { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; color: var(--ink-soft); max-width: 62ch; }
+.subtitle, .lead { font-size: clamp(20px, 1.7vw, 23px); line-height: 1.45; color: var(--ink-soft); max-width: 62ch; }
 .section-note { font-size: 16px; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
 
 /* ============================ INNER PAGE HERO ============================ */
 .page-hero { --bg: var(--maroon); --ink: var(--cream); --ink-soft: #F3DFCB; --muted: #E3BFA3; background: var(--maroon); color: var(--ink-soft); padding: clamp(116px, 13vw, 184px) 0 clamp(44px, 6vw, 80px); }
-.page-hero h1 { font-weight: 740; font-stretch: 68%; font-size: clamp(50px, 9vw, 132px); line-height: .9; letter-spacing: -.025em; max-width: 13ch; }
+.page-hero h1 { font-weight: 740; font-stretch: 68%; font-size: clamp(60px, 9vw, 132px); line-height: .9; letter-spacing: -.025em; max-width: 13ch; }
 .page-hero .lead { margin-top: 26px; }
 .page-hero .lead strong { color: var(--orange); }
 .breadcrumb { font-size: 16px; color: var(--muted); margin-bottom: 20px; }
@@ -166,10 +172,11 @@ section { padding: clamp(72px, 10vw, 144px) 0; }
 .grid-auto { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
 .card { position: relative; display: flex; flex-direction: column; border-top: 2px solid var(--ink); padding: 18px 0 0; color: var(--ink-soft); text-decoration: none; }
 .card-icon { display: none; }
-.card h3 { font-size: clamp(23px, 2vw, 29px); font-weight: 680; font-stretch: 82%; line-height: 1.1; letter-spacing: -.01em; margin-bottom: 10px; }
+.card h3 { font-size: clamp(25px, 2.1vw, 31px); font-weight: 680; font-stretch: 82%; line-height: 1.1; letter-spacing: -.01em; margin-bottom: 10px; }
 .card p { font-size: 17px; line-height: 1.5; max-width: 58ch; }
 .card .meta, .tag { align-self: flex-start; font-size: 15px; font-weight: 600; color: var(--muted); }
 .card .meta { margin-bottom: 6px; }
+.card .price { font-size: 25px; font-weight: 740; font-stretch: 72%; line-height: 1; color: var(--ink); }
 .card-link { margin-top: 16px; font-weight: 650; color: var(--ink); text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 3px; text-underline-offset: 5px; }
 a.card::before { content: ''; position: absolute; top: -2px; left: 0; right: 0; height: 8px; background: var(--orange); transform: scaleX(0); transform-origin: 0 0; transition: transform .45s var(--ease); }
 a.card:hover::before, a.card:focus-visible::before { transform: scaleX(1); }
@@ -203,15 +210,19 @@ table.data td.num, table.data th.num { text-align: right; }
   .case-section > * { grid-column: 2; }
   .case-section > h2 { grid-column: 1; grid-row: 1 / span 12; }
 }
-.case-section h2 { font-size: clamp(30px, 3.6vw, 46px); font-weight: 700; font-stretch: 74%; line-height: 1; margin-bottom: 18px; letter-spacing: -.015em; }
+.case-section h2 { font-size: clamp(30px, 3vw, 42px); font-weight: 700; font-stretch: 74%; line-height: 1; margin-bottom: 18px; letter-spacing: -.015em; }
 .case-section h2 .num { display: none; }
-.case-section p { font-size: 19px; line-height: 1.6; margin-bottom: 14px; max-width: 68ch; }
+.case-section p { font-size: 18px; line-height: 1.6; margin-bottom: 14px; max-width: 68ch; }
 .case-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 24px; border-top: 2px solid var(--ink); padding: 18px 0 44px; }
 .case-meta .m-label { font-size: 15px; color: var(--muted); }
 .case-meta .m-val { font-size: 20px; color: var(--ink); font-weight: 650; font-stretch: 88%; line-height: 1.2; margin-top: 4px; }
 .impact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; }
 .impact { background: var(--orange); color: var(--maroon); border-radius: var(--radius); padding: 20px 22px 24px; }
-.impact b { font-size: 60px; font-weight: 760; font-stretch: 68%; display: block; line-height: .95; letter-spacing: -.02em; color: var(--maroon); }
+.impact b { font-size: 52px; font-weight: 760; font-stretch: 68%; display: block; line-height: .95; letter-spacing: -.02em; color: var(--maroon); }
+/* A result without a figure is a statement, not a headline number */
+.impact.word { background: none; border-top: 2px solid var(--ink); border-radius: 0; padding: 14px 0 0; }
+.impact.word b { font-size: 25px; font-weight: 680; font-stretch: 82%; line-height: 1.1; letter-spacing: -.01em; }
+.impact.word span { margin-top: 6px; font-size: 17px; color: var(--ink-soft); }
 .impact span { font-size: 16px; line-height: 1.4; margin-top: 10px; display: block; }
 
 .dash { border-top: 2px solid var(--ink); padding-top: 16px; }
@@ -241,7 +252,7 @@ table.data td.num, table.data th.num { text-align: right; }
 
 /* ============================ CLOSING BLOCK ============================ */
 .cta-banner { --bg: var(--orange); --ink: var(--maroon); --ink-soft: var(--maroon); background: var(--orange); color: var(--maroon); border-radius: var(--radius); padding: clamp(32px, 5vw, 72px); }
-.cta-banner h2 { font-weight: 740; font-stretch: 69%; font-size: clamp(40px, 6vw, 88px); line-height: .93; letter-spacing: -.022em; max-width: 19ch; }
+.cta-banner h2 { font-weight: 740; font-stretch: 69%; font-size: clamp(36px, 4.6vw, 66px); line-height: .93; letter-spacing: -.022em; max-width: 19ch; }
 .cta-banner p { font-size: clamp(18px, 1.5vw, 20px); max-width: 56ch; margin: 18px 0 28px; }
 .cta-banner .btn-primary:hover { background: var(--maroon-deep); color: var(--cream); }
 
@@ -271,7 +282,7 @@ footer { background: var(--orange); color: var(--maroon); padding: clamp(56px, 7
 .footer-top { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 40px; }
 .footer-brand .nav-logo { display: none; }
 .footer-brand .tagline { font-weight: 720; font-stretch: 72%; font-size: clamp(28px, 2.6vw, 38px); line-height: 1; margin-bottom: 14px; max-width: 14ch; }
-.footer-brand p:not(.tagline) { font-size: clamp(19px, 1.7vw, 23px); line-height: 1.4; max-width: 34ch; }
+.footer-brand p:not(.tagline) { font-size: 17px; line-height: 1.4; max-width: 34ch; }
 .footer-col h4 { font-size: 16px; font-weight: 700; color: var(--maroon); margin-bottom: 8px; }
 .footer-col a { display: block; width: fit-content; padding: 6px 0; font-size: 17px; }
 .footer-col a:hover, .f-social a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
