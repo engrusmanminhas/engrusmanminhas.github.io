@@ -5,14 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Blog &amp; Insights | Muhammad Usman Tufail | Planning &amp; Project Controls</title>
   <meta name="description" content="Practical articles on Primavera P6, EVM, EOT claims, forensic delay analysis and project controls for the GCC oil &amp; gas and EPC industry.">
+  <meta name="robots" content="noindex">
   <link rel="canonical" href="https://planandcontrol.com/blog.html">
+  <meta property="og:title" content="Articles in progress | Plan&amp;Control">
+  <meta property="og:description" content="Practical articles on P6, earned value and delay claims.">
+  <meta property="og:image" content="https://planandcontrol.com/share/blog.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://planandcontrol.com/blog.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://planandcontrol.com/share/blog.jpg">
   <meta name="theme-color" content="#4E0401">
   <link rel="icon" type="image/x-icon" href="favicon.ico?v=6">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=6">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <script src="ga.js"></script>
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body class="inner">
 
@@ -24,10 +34,12 @@
     <button class="mobile-close" id="mClose" aria-label="Close menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <a href="index.html#about">About</a>
     <a href="projects.html">Projects</a>
-    <a href="dashboards.html">Dashboards</a>
-    <a href="play.html">Play</a>
+    <p>Tools</p>
+    <a class="sub" href="dashboards.html">Dashboards</a>
+    <a class="sub" href="plancheck.html">PlanCheck</a>
+    <a class="sub" href="play.html">Play</a>
     <a href="ai-portfolio.html">AI &amp; Templates</a>
-    <a href="blog.html">Blog</a>
+    <a href="services.html">Services</a>
     <a href="index.html#contact">Contact</a>
   </div>
 
@@ -37,10 +49,15 @@
       <ul class="nav-links">
         <li><a href="index.html#about">About</a></li>
         <li><a href="projects.html">Projects</a></li>
-        <li><a href="dashboards.html">Dashboards</a></li>
-        <li><a href="play.html">Play</a></li>
+        <li class="has-sub"><button type="button" class="sub-btn" aria-expanded="false" aria-controls="subTools">Tools</button>
+          <ul class="sub-nav" id="subTools">
+            <li><a href="dashboards.html">Dashboards</a></li>
+            <li><a href="plancheck.html">PlanCheck</a></li>
+            <li><a href="play.html">Play</a></li>
+          </ul>
+        </li>
         <li><a href="ai-portfolio.html">AI &amp; Templates</a></li>
-        <li><a href="blog.html" class="active">Blog</a></li>
+        <li><a href="services.html">Services</a></li>
         <li><a href="index.html#contact" class="nav-cta">Contact me</a></li>
       </ul>
       <button class="nav-toggle" id="navToggle" aria-label="Open menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -127,15 +144,17 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a href="index.html" class="nav-logo">Plan<span>&amp;</span>Control</a>
+          <p class="tagline">Singularity in project control</p>
           <p>Project controls, dashboards, delay analysis and AI workflows for EPC, oil &amp; gas and infrastructure projects across the GCC.</p>
         </div>
         <div class="footer-col">
           <h4>Explore</h4>
           <a href="projects.html">Projects</a>
           <a href="dashboards.html">Dashboards</a>
+          <a href="plancheck.html">PlanCheck</a>
           <a href="play.html">Play</a>
           <a href="ai-portfolio.html">AI &amp; Templates</a>
-          <a href="blog.html">Blog</a>
+          <a href="services.html">Services</a>
         </div>
         <div class="footer-col">
           <h4>Connect</h4>
@@ -156,6 +175,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>

@@ -204,3 +204,7 @@
   .run-log { min-height: 0; display: grid; gap: 14px; }
   .run-log li { position: static; opacity: 1; }
 }
+
+.swipe { display: none; }
+/* Phones: the schedule keeps readable text and scrolls sideways */
+@media (max-width: 700px) { .swipe { display: inline; } .sheet-fig svg { min-width: 1320px !important; } .sheet-fig svg[viewBox^="0 0 640"] { min-width: 700px !important; } }

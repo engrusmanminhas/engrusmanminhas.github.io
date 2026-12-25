@@ -3,16 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Services | Muhammad Usman Tufail | Planning &amp; Project Controls Consulting</title>
-  <meta name="description" content="Freelance planning &amp; project controls consulting, Primavera P6 training, and premium project-controls templates for the GCC EPC and oil &amp; gas industry.">
+  <title>Project controls services: baselines, delay analysis, dashboards, coaching | Plan&amp;Control</title>
+  <meta name="description" content="Project controls services in the GCC: P6 baselines and schedule reviews, delay analysis and EOT support, Power BI dashboards, AI kits for planners, and P6 coaching in English or Urdu.">
   <link rel="canonical" href="https://planandcontrol.com/services.html">
+  <meta property="og:title" content="Services for your project | Plan&amp;Control">
+  <meta property="og:description" content="Baselines, delay analysis, dashboards, AI kits and P6 coaching.">
+  <meta property="og:image" content="https://planandcontrol.com/share/services.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://planandcontrol.com/services.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://planandcontrol.com/share/services.jpg">
   <meta name="theme-color" content="#4E0401">
   <link rel="icon" type="image/x-icon" href="favicon.ico?v=6">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=6">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <script src="ga.js"></script>
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body class="inner">
 
@@ -24,10 +33,12 @@
     <button class="mobile-close" id="mClose" aria-label="Close menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <a href="index.html#about">About</a>
     <a href="projects.html">Projects</a>
-    <a href="dashboards.html">Dashboards</a>
-    <a href="play.html">Play</a>
+    <p>Tools</p>
+    <a class="sub" href="dashboards.html">Dashboards</a>
+    <a class="sub" href="plancheck.html">PlanCheck</a>
+    <a class="sub" href="play.html">Play</a>
     <a href="ai-portfolio.html">AI &amp; Templates</a>
-    <a href="blog.html">Blog</a>
+    <a href="services.html">Services</a>
     <a href="index.html#contact">Contact</a>
   </div>
 
@@ -37,10 +48,15 @@
       <ul class="nav-links">
         <li><a href="index.html#about">About</a></li>
         <li><a href="projects.html">Projects</a></li>
-        <li><a href="dashboards.html">Dashboards</a></li>
-        <li><a href="play.html">Play</a></li>
+        <li class="has-sub"><button type="button" class="sub-btn" aria-expanded="false" aria-controls="subTools">Tools</button>
+          <ul class="sub-nav" id="subTools">
+            <li><a href="dashboards.html">Dashboards</a></li>
+            <li><a href="plancheck.html">PlanCheck</a></li>
+            <li><a href="play.html">Play</a></li>
+          </ul>
+        </li>
         <li><a href="ai-portfolio.html">AI &amp; Templates</a></li>
-        <li><a href="blog.html">Blog</a></li>
+        <li><a href="services.html" aria-current="page">Services</a></li>
         <li><a href="index.html#contact" class="nav-cta">Contact me</a></li>
       </ul>
       <button class="nav-toggle" id="navToggle" aria-label="Open menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -51,69 +67,58 @@
   <section class="page-hero">
     <div class="container">
       <p class="breadcrumb"><a href="index.html">Home</a> / Services</p>
-      <h1>Services</h1>
-      <p class="lead">Focused planning &amp; project-controls services for EPC, oil &amp; gas and infrastructure projects across the GCC. Register your interest below to hear the moment each goes live.</p>
+      <h1>Services for your project</h1>
+      <p class="lead">Three ways to work together: I do the project controls work, you run a ready kit yourself, or I train your team.</p>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="title">I do the work</h2>
+        <p class="lead">Baselines, delay analysis, dashboards and reports, remote or on site. The price depends on the scope, so tell me about the project first.</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="card"><div class="card-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><span class="tag-soft tag">On request</span><h3 style="margin-top:10px;">Baseline schedule and schedule review</h3><ul class="check-list" style="margin-top:12px;"><li>P6 baseline development</li><li>DCMA 14-point audit with fix list</li><li>Monthly update support</li></ul><a href="index.html#contact" class="btn-ghost btn-sm" style="margin-top:18px;">Request a review</a></div>
+        <div class="card"><div class="card-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg></div><span class="tag-soft tag">On request</span><h3 style="margin-top:10px;">Delay analysis and EOT support</h3><ul class="check-list" style="margin-top:12px;"><li>Delay event register and records</li><li>Time impact analysis (SCL Protocol)</li><li>EOT narrative and notices</li></ul><a href="index.html#contact" class="btn-ghost btn-sm" style="margin-top:18px;">Discuss a claim</a></div>
+        <div class="card"><div class="card-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M6 17v-5M11 17V7M16 17V9M21 17v-3"/></svg></div><span class="tag-soft tag">On request</span><h3 style="margin-top:10px;">Dashboards and reporting setup</h3><ul class="check-list" style="margin-top:12px;"><li>Power BI or Excel dashboards</li><li>Weekly and monthly report formats</li><li>EVM and KPI tracking</li></ul><a href="index.html#contact" class="btn-ghost btn-sm" style="margin-top:18px;">Plan a dashboard</a></div>
+        <div class="card"><div class="card-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.6-.4-.4-2.6z"/></svg></div><span class="tag-soft tag">On request</span><h3 style="margin-top:10px;">Custom reporting setup</h3><ul class="check-list" style="margin-top:12px;"><li>DPR automation from your site updates</li><li>Valuation or progress tracking workbook</li><li>Management dashboards (Power BI or Excel)</li><li>Setup plus optional monthly support</li></ul><a href="index.html#contact" class="btn-ghost btn-sm" style="margin-top:18px;">Discuss your project</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt" id="kits">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="title">You run a kit</h2>
+        <p class="lead">Tested prompts and templates for the reports every planner writes. You review every output before it is issued.</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="card"><div class="card-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2M9 15l-3-3c1-4 5-9 13-9 0 8-5 12-9 13z"/><circle cx="15" cy="9" r="1.5"/></svg></div><span class="tag-soft tag">$19</span><h3 style="margin-top:10px;">AI Planner Starter Pack</h3><ul class="check-list" style="margin-top:12px;"><li>3 tested prompts with templates</li><li>Daily progress report</li><li>Weekly report</li><li>2-week look-ahead</li></ul><a href="index.html#contact" class="btn-primary btn-sm" style="margin-top:18px;">Get the starter pack</a></div>
+        <div class="card"><div class="card-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M8 8V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v3M3 13h18"/></svg></div><span class="tag-soft tag">$49</span><h3 style="margin-top:10px;">AI Planner Kit</h3><ul class="check-list" style="margin-top:12px;"><li>10 tested prompts with Excel and Word templates</li><li>DPR, weekly and monthly reports</li><li>P6 update narrative, look-ahead, EVM summary</li><li>Delay notice and EOT narrative (SCL)</li><li>Valuation, risk register, recovery plan</li><li>Video walkthrough</li></ul><a href="index.html#contact" class="btn-primary btn-sm" style="margin-top:18px;">Get the full kit</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="training">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="title">I train your team</h2>
+        <p class="lead">Built around your own schedules and reports, in English or Urdu.</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="card"><div class="card-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 20h20"/></svg></div><span class="tag-soft tag">On request</span><h3 style="margin-top:10px;">P6 and AI coaching</h3><ul class="check-list" style="margin-top:12px;"><li>1-on-1 Primavera P6 coaching</li><li>AI for planners, using your own tasks</li><li>English or Urdu</li></ul><a href="index.html#contact" class="btn-ghost btn-sm" style="margin-top:18px;">Book a session</a></div>
+        <div class="card"><div class="card-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/></svg></div><span class="tag-soft tag">On request</span><h3 style="margin-top:10px;">AI for Planners workshop</h3><ul class="check-list" style="margin-top:12px;"><li>Half-day session for your planning or site team</li><li>Built around your own reports and tasks</li><li>Safe use of AI with project data</li><li>Prompt handout your team uses next day</li></ul><a href="index.html#contact" class="btn-ghost btn-sm" style="margin-top:18px;">Book a workshop</a></div>
+      </div>
     </div>
   </section>
 
   <section>
     <div class="container">
-      <div class="grid grid-3">
-
-        <div class="card">
-          <div class="card-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></div>
-          <span class="badge-soon">Coming soon</span>
-          <h3 style="margin-top:14px;">Freelance Project Controls</h3>
-          <p>Senior planning &amp; controls delivered remotely or on-site: baselines, EVM, EOT claims, forensic delay analysis, recovery planning and Power BI dashboards.</p>
-          <ul class="check-list" style="margin-top:12px;">
-            <li>P6 / EPPM baseline development</li>
-            <li>EVM implementation &amp; reporting</li>
-            <li>EOT &amp; prolongation claims (SCL)</li>
-            <li>Dashboards &amp; executive reporting</li>
-          </ul>
-          <a href="index.html#contact" class="btn-ghost btn-sm" style="margin-top:18px;">Register interest</a>
-        </div>
-
-        <div class="card">
-          <div class="card-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/></svg></div>
-          <span class="badge-soon">Coming soon</span>
-          <h3 style="margin-top:14px;">Primavera P6 Training</h3>
-          <p>Practical, project-based courses by an engineer who uses P6 daily on a live refinery, not classroom theory. Self-paced online plus 1-on-1 coaching.</p>
-          <ul class="check-list" style="margin-top:12px;">
-            <li>P6 Foundation &amp; Advanced</li>
-            <li>EVM &amp; EOT claims masterclass</li>
-            <li>Power BI for project controls</li>
-            <li>Bilingual (English / Urdu)</li>
-          </ul>
-          <a href="index.html#contact" class="btn-ghost btn-sm" style="margin-top:18px;">Register interest</a>
-        </div>
-
-        <div class="card">
-          <div class="card-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg></div>
-          <span class="badge-soon">Coming soon</span>
-          <h3 style="margin-top:14px;">Premium Templates</h3>
-          <p>Production-grade Excel &amp; Power BI templates built from real project work. Download, customise, and start reporting like a senior controls professional.</p>
-          <ul class="check-list" style="margin-top:12px;">
-            <li>EVM dashboard (auto SPI/CPI/EAC)</li>
-            <li>EOT claim template (SCL)</li>
-            <li>WPR/DPR &amp; delay-log packs</li>
-            <li>Manhour &amp; procurement trackers</li>
-          </ul>
-          <a href="ai-portfolio.html#templates" class="btn-ghost btn-sm" style="margin-top:18px;">See free templates</a>
-        </div>
-
-      </div>
-
-      <!-- Notify -->
-      <div class="cta-banner" style="margin-top:56px;">
-        <h2>Be first to know when services launch</h2>
-        <p>Drop your email and you'll get a direct notification the moment each service goes live, early subscribers receive launch discounts on courses and templates.</p>
-        <form class="capture" data-ajax action="https://formspree.io/f/mqejrgpv" method="POST">
-          <input type="email" name="email" placeholder="your@email.com" required>
-          <input type="hidden" name="source" value="Services Page - Notify Me">
-          <button type="submit" class="btn-primary">Notify me</button>
-          <p class="form-note" style="flex-basis:100%; "></p>
-        </form>
+      <div class="cta-banner">
+        <h2>Tell me what is late</h2>
+        <p>Send a few lines about the project and the report or task that takes the most time. I answer by email.</p>
+        <a href="index.html#contact" class="btn-primary">Contact me</a>
       </div>
     </div>
   </section>
@@ -124,15 +129,17 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a href="index.html" class="nav-logo">Plan<span>&amp;</span>Control</a>
+          <p class="tagline">Singularity in project control</p>
           <p>Project controls, dashboards, delay analysis and AI workflows for EPC, oil &amp; gas and infrastructure projects across the GCC.</p>
         </div>
         <div class="footer-col">
           <h4>Explore</h4>
           <a href="projects.html">Projects</a>
           <a href="dashboards.html">Dashboards</a>
+          <a href="plancheck.html">PlanCheck</a>
           <a href="play.html">Play</a>
           <a href="ai-portfolio.html">AI &amp; Templates</a>
-          <a href="blog.html">Blog</a>
+          <a href="services.html">Services</a>
         </div>
         <div class="footer-col">
           <h4>Connect</h4>
@@ -153,6 +160,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>

@@ -180,14 +180,15 @@
     });
   });
 
-  /* ---------- 6. A working piece of the dashboard: recovery pace against forecast finish (earned schedule) ---------- */
+  /* ---------- 6. A working piece of the dashboard: recovery pace against forecast finish ---------- */
   var mini = $('#miniBars');
-  if (mini) {
-    var PV = [0, 2, 5, 9, 14, 20, 27, 35, 44, 53, 62, 70, 77, 83, 88, 92, 95, 98, 100], AT = 12, ES = 10 + (69 - 62) / (70 - 62);
-    mini.innerHTML = '<p class="mini-big"><b id="mFin"></b><span id="mTxt" role="status"></span></p><div class="mini-track" aria-hidden="true"><i class="d"></i><i class="r"></i><em></em></div><label for="mPace">Pace of the remaining work <b id="mVal"></b></label><input type="range" class="rng" id="mPace" min="70" max="140" step="1" value="91">';
+  if (mini && window.DashEngine) {
+    /* The same sample project as the dashboards page, at month 12 */
+    var E = window.DashEngine, AT = 12;
+    mini.innerHTML = '<p class="mini-big"><b id="mFin"></b><span id="mTxt" role="status"></span></p><div class="mini-track" aria-hidden="true"><i class="d"></i><i class="r"></i><em></em></div><label for="mPace">Pace of the remaining work <b id="mVal"></b></label><input type="range" class="rng" id="mPace" min="70" max="140" step="1" value="90">';
     var rng = $('#mPace');
     var upd = function () {
-      var v = +rng.value, fin = AT + (18 - ES) / (v / 100), late = fin - 18, span = 23;
+      var v = +rng.value, fin = E.forecast(AT * E.MONTH, { pace: v / 100 }).fin / E.MONTH, late = fin - 18, span = 24;
       $('#mFin').textContent = 'Month ' + fin.toFixed(1);
       $('#mTxt').textContent = Math.abs(late) < 0.05 ? 'On the planned finish' : Math.abs(late).toFixed(1) + (late > 0 ? ' months late' : ' months early');
       $('#mVal').textContent = v + '% of plan';

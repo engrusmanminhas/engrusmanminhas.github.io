@@ -3,17 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Interactive project controls dashboards: EVM, manpower, cost | Plan &amp; Control</title>
-  <meta name="description" content="Working project controls dashboards. Move the data date, change the recovery pace, and see SPI, CPI, EAC and forecast finish respond. Paste in your own numbers.">
+  <title>Interactive project controls dashboards: EVM, manpower, cost | Plan&amp;Control</title>
+  <meta name="description" content="Working project controls dashboards. Move the data date, delay an activity, and see the critical path, SPI, CPI and finish date respond. Open your own P6 file or paste your numbers.">
   <link rel="canonical" href="https://planandcontrol.com/dashboards.html">
+  <meta property="og:title" content="Dashboards you can operate | Plan&amp;Control">
+  <meta property="og:description" content="Delay an activity and watch the finish, the crew and the cost respond.">
+  <meta property="og:image" content="https://planandcontrol.com/share/dashboards.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://planandcontrol.com/dashboards.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://planandcontrol.com/share/dashboards.jpg">
   <meta name="theme-color" content="#4E0401">
   <link rel="icon" type="image/x-icon" href="favicon.ico?v=6">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=6">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <script src="ga.js"></script>
-  <link rel="stylesheet" href="style.css?v=7">
-  <link rel="stylesheet" href="dashboards.css?v=5">
+  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="dashboards.css?v=6">
 </head>
 <body class="inner">
 
@@ -25,10 +34,12 @@
     <button class="mobile-close" id="mClose" aria-label="Close menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <a href="index.html#about">About</a>
     <a href="projects.html">Projects</a>
-    <a href="dashboards.html">Dashboards</a>
-    <a href="play.html">Play</a>
+    <p>Tools</p>
+    <a class="sub" href="dashboards.html">Dashboards</a>
+    <a class="sub" href="plancheck.html">PlanCheck</a>
+    <a class="sub" href="play.html">Play</a>
     <a href="ai-portfolio.html">AI &amp; Templates</a>
-    <a href="blog.html">Blog</a>
+    <a href="services.html">Services</a>
     <a href="index.html#contact">Contact</a>
   </div>
 
@@ -38,10 +49,15 @@
       <ul class="nav-links">
         <li><a href="index.html#about">About</a></li>
         <li><a href="projects.html">Projects</a></li>
-        <li><a href="dashboards.html" class="active">Dashboards</a></li>
-        <li><a href="play.html">Play</a></li>
+        <li class="has-sub"><button type="button" class="sub-btn active" aria-expanded="false" aria-controls="subTools">Tools</button>
+          <ul class="sub-nav" id="subTools">
+            <li><a href="dashboards.html" aria-current="page">Dashboards</a></li>
+            <li><a href="plancheck.html">PlanCheck</a></li>
+            <li><a href="play.html">Play</a></li>
+          </ul>
+        </li>
         <li><a href="ai-portfolio.html">AI &amp; Templates</a></li>
-        <li><a href="blog.html">Blog</a></li>
+        <li><a href="services.html">Services</a></li>
         <li><a href="index.html#contact" class="nav-cta">Contact me</a></li>
       </ul>
       <button class="nav-toggle" id="navToggle" aria-label="Open menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -52,13 +68,14 @@
   <section class="page-hero dash-hero">
     <div class="container-wide">
       <h1>Dashboards you can operate</h1>
-      <p class="lead">Move the data date, change the recovery pace, filter anything. Every figure and sentence is recalculated from the data. The projects in Portfolio are real; the other three tabs use anonymised sample data.</p>
+      <p class="lead">Move one data date and every tab follows. Delay an activity and watch the finish, the crew and the cost change. Portfolio lists my real projects. The other tabs run on one invented project, a distribution centre.</p>
     </div>
   </section>
 
   <div class="dtabs">
     <div class="container-wide" role="tablist" aria-label="Dashboards">
       <button role="tab" id="tab-evm" aria-controls="v-evm" data-tab="evm">Earned value</button>
+      <button role="tab" id="tab-schedule" aria-controls="v-schedule" data-tab="schedule">Schedule</button>
       <button role="tab" id="tab-progress" aria-controls="v-progress" data-tab="progress">Progress and manpower</button>
       <button role="tab" id="tab-cost" aria-controls="v-cost" data-tab="cost">Cost and procurement</button>
       <button role="tab" id="tab-portfolio" aria-controls="v-portfolio" data-tab="portfolio">Portfolio</button>
@@ -68,16 +85,22 @@
   <div class="board" id="board">
     <div class="container-wide">
 
+      <div class="strip" id="strip">
+        <button type="button" id="ddPlay" aria-label="Play the project month by month"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l14 8-14 8z"/></svg></button>
+        <div class="strip-s"><label for="dd">Data date <b id="ddv"></b></label><input type="range" class="rng" id="dd" min="1" max="20" step="1"></div>
+        <div class="strip-r"><span id="chg" role="status"></span><button type="button" id="reset" hidden>Clear changes</button><label class="cur">Currency <select id="cur"><option>USD</option><option>BHD</option><option>SAR</option><option>AED</option></select></label></div>
+      </div>
+
       <div class="view" id="v-evm" role="tabpanel" aria-labelledby="tab-evm" hidden>
-        <div class="say-top"><p class="say" id="evSay" aria-live="polite"></p><div class="tools no-present"><button type="button" class="main" id="ownOpen">Use your own numbers</button><button type="button" data-act="csv">Download CSV</button><button type="button" data-act="link">Copy link</button><button type="button" data-act="full">Present</button></div></div>
-        <dl class="kpis"><div><dt>SPI</dt><dd id="kSPI"></dd><small id="kSPIs"></small></div><div><dt>CPI</dt><dd id="kCPI"></dd><small id="kCPIs"></small></div><div><dt>Schedule variance</dt><dd id="kSV"></dd><small id="kSVs"></small></div><div><dt>Estimate at completion</dt><dd id="kEAC"></dd><small id="kEACs"></small></div><div><dt>Forecast finish</dt><dd id="kFIN"></dd><small id="kFINs"></small></div><div><dt>TCPI to budget</dt><dd id="kTCPI"></dd><small id="kTCPIs"></small></div></dl>
+        <div class="say-top"><p class="say" id="evSay" aria-live="polite"></p><div class="tools no-present"><button type="button" class="main" id="ownOpen">Use your own numbers</button><button type="button" data-act="pdf">PDF report</button><button type="button" data-act="csv">Download CSV</button><button type="button" data-act="link">Copy link</button><button type="button" data-act="full">Present</button></div></div>
+        <div id="evK"><dl class="kpis"><div><dt>SPI</dt><dd id="kSPI"></dd><small id="kSPIs"></small></div><div><dt>CPI</dt><dd id="kCPI"></dd><small id="kCPIs"></small></div><div><dt>Schedule variance</dt><dd id="kSV"></dd><small id="kSVs"></small></div><div><dt>Estimate at completion</dt><dd id="kEAC"></dd><small id="kEACs"></small></div><div><dt>Forecast finish</dt><dd id="kFIN"></dd><small id="kFINs"></small></div><div><dt>TCPI to budget</dt><dd id="kTCPI"></dd><small id="kTCPIs"></small></div></dl></div>
+        <div class="why" id="why" hidden></div>
         <div class="two">
           <div>
             <h3>S-curve and forecast</h3>
-            <p class="sub">Cumulative percent of budget. Drag the slider, or click any month, to move the data date.</p>
+            <p class="sub">Cumulative percent of budget. Click any month to move the data date.</p>
             <div class="keys"><span><i style="color:#4E0401;border-top-width:3px"></i>Planned (PV)</span><span><i style="color:#E88C2B"></i>Earned (EV)</span><span><i style="color:#A64B14;border-top-width:3px"></i>Actual cost (AC)</span><span><i class="dot" style="color:#E88C2B"></i>Forecast</span></div>
             <div class="plot" id="cEV" role="img" aria-label="S-curve of planned value, earned value and actual cost with forecast. The monthly record below holds the same figures."></div>
-            <div class="scrub"><button type="button" id="evPlay" aria-label="Play the project month by month"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l14 8-14 8z"/></svg></button><div><label for="evDD">Data date <b id="evDDv"></b></label><input type="range" class="rng" id="evDD" min="1" max="18" step="1"></div></div>
           </div>
           <aside class="panel-c" aria-label="What if">
             <h3>What if the rest goes differently?</h3>
@@ -87,73 +110,100 @@
               <div class="links"><button type="button" id="evCostT">Use current CPI</button></div></div>
             <label class="check" id="evRealW"><input type="checkbox" id="evReal"> <span>Show what really happened after the data date</span></label>
             <div class="result"><b id="evR1"></b><span id="evR2"></span></div>
+            <div class="btn-pair"><button type="button" data-keep="A">Keep as plan A</button><button type="button" data-keep="B">Keep as plan B</button></div>
           </aside>
         </div>
+        <div class="block" id="plans" hidden></div>
         <div class="half">
-          <div><h3>SPI and CPI by month</h3><p class="sub">Above 1.00 is ahead of plan or under budget.</p><div class="keys"><span><i style="color:#4E0401;border-top-width:3px"></i>SPI</span><span><i style="color:#E88C2B"></i>CPI</span></div><div class="plot" id="cIX" role="img" aria-label="SPI and CPI by month"></div></div>
-          <div><h3>Schedule variance by month</h3><p class="sub">Earned minus planned, in points of the budget.</p><div class="keys"><span><i style="color:#4E0401;border-top-width:12px"></i>Behind</span><span><i style="color:#E88C2B;border-top-width:12px"></i>Ahead</span></div><div class="plot" id="cSV" role="img" aria-label="Schedule variance by month"></div></div>
+          <div><h3>SPI and CPI by month</h3><p class="sub">Above 1.00 is ahead of plan or under budget.</p><div class="keys"><span><i style="color:#4E0401;border-top-width:3px"></i>SPI</span><span><i style="color:#E88C2B"></i>CPI</span></div><div class="plot" id="cIX" role="img" aria-label="SPI and CPI by month, up to the data date"></div></div>
+          <div><h3>Schedule variance by month</h3><p class="sub">Earned minus planned, in points of the budget.</p><div class="keys"><span><i style="color:#4E0401;border-top-width:12px"></i>Behind</span><span><i style="color:#E88C2B;border-top-width:12px"></i>Ahead</span></div><div class="plot" id="cSV" role="img" aria-label="Schedule variance by month, up to the data date"></div></div>
         </div>
-        <div class="block"><h3>Monthly record</h3><p class="sub">Select a row to move the data date there.</p><div class="scroll-t" tabindex="0" role="group" aria-label="Monthly record"><table class="data" id="tEV"><thead><tr><th>Month</th><th class="num">PV %</th><th class="num">EV %</th><th class="num">AC %</th><th class="num">SV</th><th class="num">CV</th><th class="num">SPI</th><th class="num">CPI</th></tr></thead><tbody></tbody></table></div>
-        <p class="sub" style="margin-top:12px">Finish uses earned schedule: data date plus the planned time still to earn, divided by pace. EAC is actual cost plus the remaining budget divided by cost efficiency.</p></div>
+        <div class="block"><h3>Monthly record</h3><p class="sub">Select a month to move the data date there.</p><div class="scroll-t" tabindex="0" role="group" aria-label="Monthly record"><table class="data" id="tEV"><thead><tr><th>Month</th><th class="num">PV %</th><th class="num">EV %</th><th class="num">AC %</th><th class="num">SV</th><th class="num">CV</th><th class="num">SPI</th><th class="num">CPI</th></tr></thead><tbody></tbody></table></div>
+        <p class="sub" style="margin-top:12px" id="evNote"></p></div>
+      </div>
+
+      <div class="view" id="v-schedule" role="tabpanel" aria-labelledby="tab-schedule" hidden>
+        <div class="say-top"><p class="say" id="scSay" aria-live="polite"></p><div class="tools no-present"><button type="button" class="main" id="xerOpen">Open your P6 file</button><button type="button" data-act="pdf">PDF report</button><button type="button" data-act="csv">Download CSV</button><button type="button" data-act="link">Copy link</button><button type="button" data-act="full">Present</button></div></div>
+        <input type="file" id="xerFile" accept=".xer" hidden>
+        <div class="xer-bar" id="xerBar" hidden></div>
+        <p class="err" id="xerErr" role="alert"></p>
+        <dl class="kpis"><div><dt>Forecast finish</dt><dd id="kS1"></dd><small id="kS1s"></small></div><div><dt>Against plan</dt><dd id="kS2"></dd><small id="kS2s"></small></div><div><dt>Critical activities</dt><dd id="kS3"></dd><small id="kS3s"></small></div><div><dt>Near critical</dt><dd id="kS4"></dd><small id="kS4s"></small></div><div><dt>Finished</dt><dd id="kS5"></dd><small id="kS5s"></small></div><div><dt>Delay added</dt><dd id="kS6"></dd><small id="kS6s"></small></div></dl>
+        <div class="two">
+          <div>
+            <h3>Bar chart with critical path</h3>
+            <p class="sub">Drag the open part of a bar to the right to delay it, or select an activity and use the slider.</p>
+            <div class="row-tools" id="tryIt"></div>
+            <div class="row-tools"><div class="seg" id="scF" role="group" aria-label="Show"><button type="button" data-v="all">All</button><button type="button" data-v="open">Not finished</button><button type="button" data-v="crit">Critical</button></div><input type="search" id="scQ" placeholder="Search activity" aria-label="Search activities"></div>
+            <p class="bar-key"><span><i style="background:#4E0401"></i>Done</span><span><i style="background:#F9E4C8;border:2px solid #4E0401"></i>Remaining</span><span><i style="background:#E88C2B;border:2px solid #4E0401"></i>Remaining, critical</span><span><i style="background:#A64B14;height:4px"></i>Plan</span></p>
+            <div class="gantt2" id="gantt"></div>
+            <p class="sub" id="scMore" style="margin-top:12px"></p>
+          </div>
+          <aside class="panel-c" id="scPanel" aria-label="Selected activity"></aside>
+        </div>
+        <div class="block" id="tia" hidden></div>
+        <div class="half" id="riskB">
+          <div><h3>How sure is the finish date?</h3><p class="sub">1,000 runs of the remaining schedule. In each one the durations vary around the forecast.</p>
+            <div class="row-tools"><div class="seg" id="rkL" role="group" aria-label="Uncertainty"><button type="button" data-v="low">Low uncertainty</button><button type="button" data-v="mid">Medium</button><button type="button" data-v="high">High</button></div></div>
+            <div class="plot" id="cRK" role="img" aria-label="Histogram of possible finish dates"></div></div>
+          <div id="rkT"></div>
+        </div>
       </div>
 
       <div class="view" id="v-progress" role="tabpanel" aria-labelledby="tab-progress" hidden>
-        <div class="say-top"><p class="say" id="pgSay" aria-live="polite"></p><div class="tools no-present"><button type="button" data-act="csv">Download CSV</button><button type="button" data-act="link">Copy link</button><button type="button" data-act="full">Present</button></div></div>
-        <dl class="kpis"><div><dt>Actual progress</dt><dd id="kP1"></dd><small id="kP1s"></small></div><div><dt>Against plan</dt><dd id="kP2"></dd><small id="kP2s"></small></div><div><dt>Crew on site</dt><dd id="kP3"></dd><small id="kP3s"></small></div><div><dt>Site capacity used</dt><dd id="kP4"></dd><small id="kP4s"></small></div><div><dt>Productivity index</dt><dd id="kP5"></dd><small id="kP5s"></small></div><div><dt>Weeks over capacity</dt><dd id="kP6"></dd><small id="kP6s"></small></div></dl>
+        <div class="say-top"><p class="say" id="pgSay" aria-live="polite"></p><div class="tools no-present"><button type="button" data-act="pdf">PDF report</button><button type="button" data-act="csv">Download CSV</button><button type="button" data-act="link">Copy link</button><button type="button" data-act="full">Present</button></div></div>
+        <dl class="kpis"><div><dt>Actual progress</dt><dd id="kP1"></dd><small id="kP1s"></small></div><div><dt>Against plan</dt><dd id="kP2"></dd><small id="kP2s"></small></div><div><dt>Average crew</dt><dd id="kP3"></dd><small id="kP3s"></small></div><div><dt>Site capacity used</dt><dd id="kP4"></dd><small id="kP4s"></small></div><div><dt>Productivity index</dt><dd id="kP5"></dd><small id="kP5s"></small></div><div><dt>Months over capacity</dt><dd id="kP6"></dd><small id="kP6s"></small></div></dl>
         <div class="two">
           <div>
             <h3>Manpower by trade</h3>
-            <p class="sub">Switch trades on and off, set the site capacity, and click a week to inspect it.</p>
+            <p class="sub">Average people on site each month. Pale bars are the forecast and follow every delay you add.</p>
             <div class="row-tools" id="trades"></div>
-            <div class="plot" id="cMP" role="img" aria-label="Weekly manpower stacked by trade against site capacity. The weekly record below holds the same figures."></div>
-            <div class="scrub"><button type="button" id="pgPlay" aria-label="Play the job week by week"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l14 8-14 8z"/></svg></button><div><label for="pgW">Week <b id="pgWv"></b></label><input type="range" class="rng" id="pgW" min="1" max="16" step="1"></div></div>
+            <div class="plot" id="cMP" role="img" aria-label="Monthly manpower stacked by trade against site capacity. The monthly record below holds the same figures."></div>
           </div>
-          <aside class="panel-c" aria-label="Selected week">
+          <aside class="panel-c" aria-label="Selected month">
             <h3 id="mixH"></h3><div id="mix"></div>
-            <div class="ctl" style="margin-top:14px"><label for="pgCap">Site capacity <b id="pgCapv"></b></label><input type="range" class="rng" id="pgCap" min="90" max="160" step="1"></div>
+            <div class="ctl" style="margin-top:14px"><label for="pgCap">Site capacity <b id="pgCapv"></b></label><input type="range" class="rng" id="pgCap" min="90" max="200" step="1"></div>
             <div class="result"><b id="pgR1"></b><span id="pgR2"></span></div>
           </aside>
         </div>
         <div class="half">
-          <div><h3>Progress against plan</h3><p class="sub">Cumulative percent by week.</p><div class="keys"><span><i style="color:#4E0401;border-top-width:3px"></i>Planned</span><span><i style="color:#E88C2B"></i>Actual</span></div><div class="plot" id="cPG" role="img" aria-label="Planned and actual progress by week"></div></div>
-          <div><h3>Productivity index</h3><p class="sub">Earned manhours divided by spent manhours. The norm is 1.00.</p><div class="plot" id="cPI" role="img" aria-label="Productivity index by week"></div></div>
+          <div><h3>Progress against plan</h3><p class="sub">Cumulative percent by month.</p><div class="keys"><span><i style="color:#4E0401;border-top-width:3px"></i>Planned</span><span><i style="color:#E88C2B"></i>Actual</span><span><i class="dot" style="color:#E88C2B"></i>Forecast</span></div><div class="plot" id="cPG" role="img" aria-label="Planned, actual and forecast progress by month"></div></div>
+          <div><h3>Productivity index</h3><p class="sub">Earned manhours divided by spent manhours. The norm is 1.00.</p><div class="plot" id="cPI" role="img" aria-label="Productivity index by month"></div></div>
         </div>
-        <div class="block"><h3>Weekly record</h3><div class="scroll-t" tabindex="0" role="group" aria-label="Weekly record"><table class="data" id="tPG"><thead><tr><th>Week</th><th class="num">Plan %</th><th class="num">Actual %</th><th class="num">Variance</th><th class="num">Crew shown</th><th class="num">Productivity</th></tr></thead><tbody></tbody></table></div></div>
+        <div class="block"><h3>Monthly record</h3><div class="scroll-t" tabindex="0" role="group" aria-label="Monthly manpower record"><table class="data" id="tPG"><thead><tr><th>Month</th><th class="num">Plan %</th><th class="num">Actual %</th><th class="num">Variance</th><th class="num">Crew</th><th class="num">Productivity</th></tr></thead><tbody></tbody></table></div></div>
       </div>
 
       <div class="view" id="v-cost" role="tabpanel" aria-labelledby="tab-cost" hidden>
-        <div class="say-top"><p class="say" id="ctSay" aria-live="polite"></p><div class="tools no-present"><button type="button" data-act="csv">Download CSV</button><button type="button" data-act="link">Copy link</button><button type="button" data-act="full">Present</button></div></div>
+        <div class="say-top"><p class="say" id="ctSay" aria-live="polite"></p><div class="tools no-present"><button type="button" data-act="pdf">PDF report</button><button type="button" data-act="csv">Download CSV</button><button type="button" data-act="link">Copy link</button><button type="button" data-act="full">Present</button></div></div>
         <dl class="kpis"><div><dt>Budget</dt><dd id="kC1"></dd><small id="kC1s"></small></div><div><dt>Committed</dt><dd id="kC2"></dd><small id="kC2s"></small></div><div><dt>Spent</dt><dd id="kC3"></dd><small id="kC3s"></small></div><div><dt>Not yet committed</dt><dd id="kC4"></dd><small id="kC4s"></small></div><div><dt>Orders not delivered</dt><dd id="kC5"></dd><small id="kC5s"></small></div><div><dt>Overdue orders</dt><dd id="kC6"></dd><small id="kC6s"></small></div></dl>
         <div class="half" style="margin-top:0">
           <div>
             <h3>Cost by discipline</h3><p class="sub">Select a discipline to filter its figures and purchase orders. Select it again to clear.</p>
-            <div class="row-tools"><div class="seg" id="ctSort" role="group" aria-label="Sort by"><button type="button" data-v="b">By budget</button><button type="button" data-v="p">By % spent</button><button type="button" data-v="r">By money left</button></div><div class="seg" id="ctUnit" role="group" aria-label="Units"><button type="button" data-v="usd">USD</button><button type="button" data-v="pct">% of budget</button></div></div>
-            <p class="bar-key"><span><i style="border:2px solid #4E0401"></i>Budget</span><span><i style="background:#F6CB95"></i>Committed</span><span><i style="background:#4E0401"></i>Spent</span></p>
+            <div class="row-tools"><div class="seg" id="ctSort" role="group" aria-label="Sort by"><button type="button" data-v="b">By budget</button><button type="button" data-v="p">By % spent</button><button type="button" data-v="r">By money left</button></div><div class="seg" id="ctUnit" role="group" aria-label="Units"><button type="button" data-v="usd">Money</button><button type="button" data-v="pct">% of budget</button></div></div>
+            <p class="bar-key"><span><i style="border:2px solid #4E0401"></i>Budget</span><span><i style="background:#F3BC82"></i>Committed</span><span><i style="background:#4E0401"></i>Spent</span></p>
             <div class="wbs" id="wbs"></div>
           </div>
           <div>
-            <h3>Cash flow</h3><p class="sub">Whole project, USD thousands.</p>
+            <h3>Cash flow</h3><p class="sub" id="cfSub"></p>
             <div class="row-tools"><div class="seg" id="cfMode" role="group" aria-label="Cash flow view"><button type="button" data-v="cum">Cumulative</button><button type="button" data-v="mon">By month</button></div></div>
             <div class="keys"><span><i style="color:#4E0401;border-top-width:3px"></i>Planned</span><span><i style="color:#E88C2B"></i>Actual</span></div>
-            <div class="plot" id="cCF" role="img" aria-label="Planned and actual cash flow over 12 months"></div>
+            <div class="plot" id="cCF" role="img" aria-label="Planned and actual cash flow by month"></div>
           </div>
         </div>
-        <div class="block"><h3>Purchase orders</h3><p class="sub">Move the week to see what would be overdue.</p>
+        <div class="block"><h3>Purchase orders</h3><p class="sub">Move the data date to see what would be overdue. Select an order to see the work that waits for it.</p>
           <div class="row-tools"><div class="seg" id="poSt" role="group" aria-label="Order status"></div><input type="search" id="poQ" placeholder="Search material or PO" aria-label="Search purchase orders"></div>
-          <div style="max-width:460px"><label for="poW" style="display:flex;justify-content:space-between">This week <b id="poWv" style="color:#4E0401"></b></label><input type="range" class="rng" id="poW" min="12" max="23" step="1"></div>
-          <div class="table-wrap"><table class="data" id="tPO" style="min-width:820px"><thead><tr></tr></thead><tbody></tbody></table></div></div>
+          <div class="table-wrap"><table class="data" id="tPO" style="min-width:860px"><thead><tr></tr></thead><tbody></tbody></table></div></div>
         <div class="half">
-          <div><h3>Constraints by impact and status</h3><p class="sub">Select a square to filter the log.</p><div class="mx" id="mx"></div></div>
+          <div><h3>Constraints by impact and status</h3><p class="sub">The darker the square, the more urgent. Select one to filter the log.</p><div class="mx" id="mx"></div></div>
           <div><h3>Constraint log</h3><p class="sub" id="dlNote"></p><div class="table-wrap"><table class="data" id="tDL"><thead><tr></tr></thead><tbody></tbody></table></div></div>
         </div>
       </div>
 
       <div class="view" id="v-portfolio" role="tabpanel" aria-labelledby="tab-portfolio" hidden>
         <div class="say-top"><p class="say" id="pfSay" aria-live="polite"></p><div class="tools no-present"><button type="button" data-act="csv">Download CSV</button><button type="button" data-act="link">Copy link</button><button type="button" data-act="full">Present</button></div></div>
-        <dl class="kpis"><div><dt>Stated contract value</dt><dd id="kF1"></dd><small id="kF1s"></small></div><div><dt>Projects</dt><dd id="kF2"></dd><small id="kF2s"></small></div><div><dt>Live now</dt><dd id="kF3"></dd><small id="kF3s"></small></div><div><dt>Largest contract</dt><dd id="kF4"></dd><small id="kF4s"></small></div></dl>
-        <h3>Contract value</h3><p class="sub">Each block's area is its contract value. Projects without a stated value are in the register. PKR at about Rs 280 to the dollar.</p>
+        <dl class="kpis"><div><dt>Published contract value</dt><dd id="kF1"></dd><small id="kF1s"></small></div><div><dt>Projects</dt><dd id="kF2"></dd><small id="kF2s"></small></div><div><dt>Live now</dt><dd id="kF3"></dd><small id="kF3s"></small></div><div><dt>Largest contract</dt><dd id="kF4"></dd><small id="kF4s"></small></div></dl>
+        <h3>Contract value</h3><p class="sub">Values of live projects are not published. PKR at about Rs 280 to the dollar.</p>
         <div class="row-tools" id="emps"></div>
-        <div class="tree" id="tree"></div>
+        <div class="vals" id="vals"></div>
         <div class="detail" id="pfDetail" aria-live="polite"></div>
         <div class="block"><h3>Project register</h3><div class="table-wrap"><table class="data" id="tPF" style="min-width:860px"><thead><tr></tr></thead><tbody></tbody></table></div></div>
       </div>
@@ -163,10 +213,11 @@
   <dialog class="own" id="own" aria-labelledby="ownH">
     <form method="dialog" id="ownF">
       <h2 id="ownH">Use your own numbers</h2>
-      <p>Paste four columns from Excel: month, planned, earned, actual cost. All cumulative, as percent of budget or as money. Leave earned and actual empty after your data date. Nothing leaves this browser.</p>
+      <p>Paste four columns from Excel: month, planned, earned, actual cost. All cumulative. Leave earned and actual empty after your data date. The numbers stay in this browser and are kept for your next visit.</p>
       <label class="sr-only" for="ownT">Your data</label>
       <textarea id="ownT" spellcheck="false"></textarea>
-      <div class="two-f"><label>Budget at completion, in thousands <input id="ownB" inputmode="decimal" placeholder="3900"></label><label>Project name <input id="ownN" placeholder="Optional"></label></div>
+      <div class="two-f"><label>The figures are in <select id="ownU"><option value="pct">Percent of budget</option><option value="k">Money, in thousands</option><option value="full">Money, full amounts</option></select></label><label>Currency <select id="ownC"><option>USD</option><option>BHD</option><option>SAR</option><option>AED</option></select></label></div>
+      <div class="two-f"><label>Total budget, in the same money <input id="ownB" inputmode="decimal" placeholder="Needed only for percent"></label><label>Project name <input id="ownN" placeholder="Optional"></label></div>
       <p class="err" id="ownE" role="alert"></p>
       <div class="btn-row"><button type="submit" class="btn-primary btn-sm" id="ownGo" value="go">Draw my dashboard</button><button type="button" class="btn-ghost btn-sm" id="ownReset">Back to the sample</button><button type="button" class="btn-ghost btn-sm" id="ownX">Close</button></div>
     </form>
@@ -189,15 +240,17 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a href="index.html" class="nav-logo">Plan<span>&amp;</span>Control</a>
+          <p class="tagline">Singularity in project control</p>
           <p>Project controls, dashboards, delay analysis and AI workflows for EPC, oil &amp; gas and infrastructure projects across the GCC.</p>
         </div>
         <div class="footer-col">
           <h4>Explore</h4>
           <a href="projects.html">Projects</a>
           <a href="dashboards.html">Dashboards</a>
+          <a href="plancheck.html">PlanCheck</a>
           <a href="play.html">Play</a>
           <a href="ai-portfolio.html">AI &amp; Templates</a>
-          <a href="blog.html">Blog</a>
+          <a href="services.html">Services</a>
         </div>
         <div class="footer-col">
           <h4>Connect</h4>
@@ -218,7 +271,10 @@
     </div>
   </footer>
 
-  <script src="script.js?v=6"></script>
-  <script src="dashboards.js?v=6"></script>
+  <script src="script.js?v=7"></script>
+  <script src="plancheck-engine.js?v=1"></script>
+  <script src="dashboards-engine.js?v=1"></script>
+  <script src="dashboards.js?v=7"></script>
+<section id="report" aria-hidden="true"></section>
 </body>
 </html>

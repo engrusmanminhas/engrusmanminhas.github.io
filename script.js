@@ -30,6 +30,21 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('open')) shut(true); });
   }
 
+  /* ---- Tools menu: hover on a mouse, click or keyboard everywhere ---- */
+  document.querySelectorAll('.sub-btn').forEach(function (b) {
+    var li = b.parentNode, set = function (on) { b.setAttribute('aria-expanded', on); };
+    b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
+    li.addEventListener('focusout', function (e) { if (!li.contains(e.relatedTarget)) set(false); });
+    li.addEventListener('keydown', function (e) { if (e.key === 'Escape') { set(false); b.focus(); } });
+  });
+
+  /* ---- Workflow groups start closed on phones ---- */
+  var folds = document.querySelectorAll('.fold');
+  if (folds.length) {
+    var phone = window.matchMedia('(max-width: 700px)'), setFolds = function () { folds.forEach(function (d) { d.open = !phone.matches; }); };
+    setFolds(); phone.addEventListener('change', setFolds);
+  }
+
   /* ---- Nav state, progress, back to top ---- */
   var nav = $('navbar'), progress = $('progress'), toTop = $('toTop');
   function onScroll() {

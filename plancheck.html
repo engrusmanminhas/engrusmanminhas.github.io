@@ -3,16 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PlanCheck: free P6 schedule check (DCMA 14-point) | Plan &amp; Control</title>
+  <title>PlanCheck: free P6 schedule check (DCMA 14-point) | Plan&amp;Control</title>
   <meta name="description" content="Free Primavera P6 schedule health check. Open an XER file and get the DCMA 14-point assessment with the activities to fix. Runs in your browser; the file is not uploaded.">
   <link rel="canonical" href="https://planandcontrol.com/plancheck.html">
+  <meta property="og:title" content="PlanCheck: free P6 schedule check | Plan&amp;Control">
+  <meta property="og:description" content="Open an XER file and get the DCMA 14-point check. The file is not uploaded.">
+  <meta property="og:image" content="https://planandcontrol.com/share/plancheck.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://planandcontrol.com/plancheck.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://planandcontrol.com/share/plancheck.jpg">
   <meta name="theme-color" content="#4E0401">
   <link rel="icon" type="image/x-icon" href="favicon.ico?v=6">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=6">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <script src="ga.js"></script>
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
   <link rel="stylesheet" href="plancheck.css?v=5">
 </head>
 <body class="inner">
@@ -25,10 +34,12 @@
     <button class="mobile-close" id="mClose" aria-label="Close menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <a href="index.html#about">About</a>
     <a href="projects.html">Projects</a>
-    <a href="dashboards.html">Dashboards</a>
-    <a href="play.html">Play</a>
+    <p>Tools</p>
+    <a class="sub" href="dashboards.html">Dashboards</a>
+    <a class="sub" href="plancheck.html">PlanCheck</a>
+    <a class="sub" href="play.html">Play</a>
     <a href="ai-portfolio.html">AI &amp; Templates</a>
-    <a href="blog.html">Blog</a>
+    <a href="services.html">Services</a>
     <a href="index.html#contact">Contact</a>
   </div>
 
@@ -38,10 +49,15 @@
       <ul class="nav-links">
         <li><a href="index.html#about">About</a></li>
         <li><a href="projects.html">Projects</a></li>
-        <li><a href="dashboards.html">Dashboards</a></li>
-        <li><a href="play.html">Play</a></li>
+        <li class="has-sub"><button type="button" class="sub-btn active" aria-expanded="false" aria-controls="subTools">Tools</button>
+          <ul class="sub-nav" id="subTools">
+            <li><a href="dashboards.html">Dashboards</a></li>
+            <li><a href="plancheck.html" aria-current="page">PlanCheck</a></li>
+            <li><a href="play.html">Play</a></li>
+          </ul>
+        </li>
         <li><a href="ai-portfolio.html">AI &amp; Templates</a></li>
-        <li><a href="blog.html">Blog</a></li>
+        <li><a href="services.html">Services</a></li>
         <li><a href="index.html#contact" class="nav-cta">Contact me</a></li>
       </ul>
       <button class="nav-toggle" id="navToggle" aria-label="Open menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -133,15 +149,17 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a href="index.html" class="nav-logo">Plan<span>&amp;</span>Control</a>
+          <p class="tagline">Singularity in project control</p>
           <p>Project controls, dashboards, delay analysis and AI workflows for EPC, oil &amp; gas and infrastructure projects across the GCC.</p>
         </div>
         <div class="footer-col">
           <h4>Explore</h4>
           <a href="projects.html">Projects</a>
           <a href="dashboards.html">Dashboards</a>
+          <a href="plancheck.html">PlanCheck</a>
           <a href="play.html">Play</a>
           <a href="ai-portfolio.html">AI &amp; Templates</a>
-          <a href="blog.html">Blog</a>
+          <a href="services.html">Services</a>
         </div>
         <div class="footer-col">
           <h4>Connect</h4>
@@ -162,7 +180,7 @@
     </div>
   </footer>
 
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
   <script src="plancheck-engine.js?v=1"></script>
   <script src="plancheck.js?v=1"></script>
 </body>
