@@ -86,7 +86,13 @@ strong { color: var(--ink); font-weight: 650; }
 #navbar { position: fixed; inset: 0 0 auto; z-index: 1000; color: var(--maroon); transition: background-color .25s ease, color .25s ease; }
 #navbar.scrolled { background: var(--cream); box-shadow: inset 0 -1px 0 var(--line); }
 .nav-container { max-width: var(--maxw-wide); height: var(--nav-h); margin: 0 auto; padding: 0 var(--gutter); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.nav-logo { font-size: 25px; font-weight: 800; font-stretch: 72%; letter-spacing: -.01em; line-height: 1; white-space: nowrap; }
+/* Logo: the link keeps its text for screen readers, the drawing comes from /logo. One version per ground, faded with the bar. */
+.nav-logo { position: relative; flex: none; display: block; height: 34px; aspect-ratio: 420.4 / 64; font-size: 0; }
+.nav-logo::before, .nav-logo::after { content: ''; position: absolute; inset: 0; background: url(logo/logo-on-orange.svg) 0 0 / 100% 100% no-repeat; transition: opacity .25s ease; }
+.nav-logo::after { background-image: url(logo/logo-primary.svg); opacity: 0; }
+body.inner .nav-logo::before { background-image: url(logo/logo-on-maroon.svg); }
+#navbar.scrolled .nav-logo::before { opacity: 0; }
+#navbar.scrolled .nav-logo::after { opacity: 1; }
 .nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
 .nav-links a { font-size: 16px; font-weight: 550; padding: 8px 0; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size .25s var(--ease); }
 .nav-links a:hover, .nav-links a.active { background-size: 100% 2px; }
@@ -253,7 +259,7 @@ footer { background: var(--orange); color: var(--maroon); padding: clamp(56px, 7
 .footer-col h4 { font-size: 16px; font-weight: 700; color: var(--maroon); margin-bottom: 8px; }
 .footer-col a { display: block; width: fit-content; padding: 6px 0; font-size: 17px; }
 .footer-col a:hover, .f-social a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.wordmark { display: block; white-space: nowrap; font-weight: 800; font-stretch: 125%; font-size: 13.2vw; line-height: .8; letter-spacing: -.045em; margin: clamp(48px, 7vw, 96px) 0 0; padding-bottom: .08em; color: var(--maroon); user-select: none; }
+.wordmark { display: block; width: 100%; aspect-ratio: 420.4 / 64; margin: clamp(48px, 7vw, 96px) 0 0; font-size: 0; background: url(logo/logo-on-orange.svg) 0 0 / 100% 100% no-repeat; transform-origin: 0 100%; user-select: none; }
 .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 18px 0 24px; flex-wrap: wrap; font-size: 16px; }
 .footer-bottom .f-social { display: flex; gap: 24px; }
 
@@ -265,6 +271,7 @@ footer { background: var(--orange); color: var(--maroon); padding: clamp(56px, 7
 }
 @media (max-width: 700px) {
   :root { --nav-h: 60px; }
+  .nav-logo { height: 30px; }
   .grid-2, .grid-3 { grid-template-columns: 1fr; }
   .flow { grid-template-columns: 1fr; }
   .footer-top { grid-template-columns: 1fr 1fr; gap: 32px 24px; }

@@ -45,29 +45,17 @@
   onScroll();
   if (toTop) toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
 
-  /* ---- Footer wordmark: stretches from condensed to full width as the page reaches 100% ---- */
+  /* ---- Footer logo: grows to full width as the page reaches 100%, always in proportion ---- */
   var mark = document.querySelector('.wordmark');
-  if (mark) {
-    var fit = function () {
-      /* text width scales linearly with size, so measure once at 100px on a clone */
-      var c = mark.cloneNode(true), box = getComputedStyle(mark.parentNode);
-      c.style.cssText = 'position:absolute;visibility:hidden;width:max-content;margin:0;font-size:100px;font-stretch:125%';
-      mark.parentNode.appendChild(c); var w = c.offsetWidth; c.remove();
-      if (w) mark.style.fontSize = ((mark.parentNode.clientWidth - parseFloat(box.paddingLeft) - parseFloat(box.paddingRight)) / w * 100).toFixed(2) + 'px';
-      mark.style.fontStretch = '125%'; stretch();
+  if (mark && !reduce) {
+    var grow = function () {
+      var vh = window.innerHeight, left = document.documentElement.scrollHeight - vh - window.scrollY;
+      var p = Math.max(0, Math.min(1, 1 - left / Math.min(vh * 0.6, mark.offsetHeight + 260)));
+      mark.style.transform = 'scale(' + (0.62 + 0.38 * p).toFixed(3) + ')';
     };
-    var stretch = function () {
-      if (reduce) return;
-      var r = mark.getBoundingClientRect(), vh = window.innerHeight;
-      var left = document.documentElement.scrollHeight - vh - window.scrollY;
-      var span = Math.min(vh * 0.6, r.height + 260);
-      var p = Math.max(0, Math.min(1, 1 - left / span));
-      mark.style.fontStretch = (62 + 63 * p).toFixed(1) + '%';
-    };
-    /* measure with the real font, not the fallback */
-    (document.fonts && document.fonts.load ? document.fonts.load('800 100px Archivo') : Promise.resolve()).then(fit, fit);
-    window.addEventListener('resize', fit);
-    window.addEventListener('scroll', stretch, { passive: true });
+    window.addEventListener('scroll', grow, { passive: true });
+    window.addEventListener('resize', grow);
+    grow();
   }
 
   /* ---- Forms (contact and email capture) through Formspree ---- */
